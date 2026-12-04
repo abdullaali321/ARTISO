@@ -1021,16 +1021,17 @@
       color: #92400e;
     }
 
-    /* Center Canvas Stage */
+    /* Center Canvas Stage — Auto-Growing Word-Style Document View */
     .canvas-stage {
       flex: 1;
       height: 100%;
       background: #23232c;
       overflow: auto;
       display: flex;
+      flex-direction: column;
       align-items: center;
-      justify-content: center;
-      padding: 24px;
+      justify-content: flex-start;
+      padding: 32px 24px 96px;
       position: relative;
     }
 
@@ -1043,9 +1044,9 @@
       background-size: 20px 20px;
       background-position: 0 0, 0 10px, 10px -10px, -10px 0px;
       background-color: #ffffff;
-      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.58);
-      transform-origin: center center;
-      margin: auto;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+      transform-origin: top center;
+      margin: 0 auto;
       flex-shrink: 0;
     }
 
@@ -1087,7 +1088,7 @@
         min-width: 220px;
       }
       .canvas-stage {
-        padding: 14px;
+        padding: 20px 14px 80px;
       }
     }
 
@@ -1160,8 +1161,8 @@
       .canvas-stage {
         order: 1;
         width: 100%;
-        min-height: 54vh;
-        padding: 12px;
+        min-height: 62vh;
+        padding: 16px 12px 64px;
         overflow: auto;
       }
 
@@ -1475,10 +1476,10 @@
 
       </aside>
 
-      <!-- Center Canvas Stage -->
+      <!-- Center Canvas Stage — Auto-Growing Word-Style Page -->
       <main id="canvasStage" class="canvas-stage">
-        <div id="pageFrame" class="page-frame" style="width:1080px;height:1080px;">
-          <canvas id="canvas" width="1080" height="1080"></canvas>
+        <div id="pageFrame" class="page-frame" style="width:794px;height:1588px;">
+          <canvas id="canvas" width="794" height="1588"></canvas>
           <textarea id="textPop" class="text-pop"></textarea>
         </div>
       </main>
@@ -1489,6 +1490,9 @@
         <div class="dock-block">
           <div class="dock-title"><span>Artboard & Canvas</span></div>
           <select id="pagePreset">
+            <option value="794x1588" selected>Word Extended Page (794 × 1588)</option>
+            <option value="794x1123">Word / A4 Page (794 × 1123)</option>
+            <option value="794x2246">Word Long Scroll (794 × 2246)</option>
             <option value="1080x1080">Logo / Square (1080 × 1080)</option>
             <option value="2048x2048">High-Res Logo (2048 × 2048)</option>
             <option value="512x512">App Icon (512 × 512)</option>
@@ -1498,8 +1502,8 @@
           </select>
 
           <div class="grid-2">
-            <label>W <input id="pageWInp" type="number" value="1080" /></label>
-            <label>H <input id="pageHInp" type="number" value="1080" /></label>
+            <label>W <input id="pageWInp" type="number" value="794" /></label>
+            <label>H <input id="pageHInp" type="number" value="1588" /></label>
           </div>
 
           <div class="grid-2">
@@ -2008,8 +2012,8 @@
       activeShape: 'rect',
       shapeCat: 'all',
       shapeSearch: '',
-      pageW: 1080,
-      pageH: 1080,
+      pageW: 794,
+      pageH: 1588,
       pageBg: '#ffffff',
       showGrid: false,
       showCenterGuides: true,
@@ -2086,18 +2090,34 @@
       };
     }
 
-    function restoreProjectData(data) {
-      if (!data || !Array.isArray(data.items)) return;
-      if (data.docName) document.getElementById('docName').value = data.docName;
-      state.pageW = data.pageW || 1080;
-      state.pageH = data.pageH || 1080;
-      state.pageBg = data.pageBg || '#ffffff';
-      document.getElementById('pageWInp').value = state.pageW;
-      document.getElementById('pageHInp').value = state.pageH;
+    function applyCanvasDimensions(w, h) {
+      state.pageW = Math.max(128, Math.round(w));
+      state.pageH = Math.max(128, Math.round(h));
       canvas.width = state.pageW;
       canvas.height = state.pageH;
       pageFrame.style.width = state.pageW + 'px';
       pageFrame.style.height = state.pageH + 'px';
+      document.getElementById('pageWInp').value = state.pageW;
+      document.getElementById('pageHInp').value = state.pageH;
+    }
+
+    function autoGrowPageForItems() {
+      let maxBottom = state.pageH;
+      state.items.forEach(it => {
+        if (!it.visible) return;
+        const bottom = (it.y || 0) + (it.h || 0) + 140;
+        if (bottom > maxBottom) maxBottom = bottom;
+      });
+      if (maxBottom > state.pageH) {
+        applyCanvasDimensions(state.pageW, Math.ceil(maxBottom / 100) * 100);
+      }
+    }
+
+    function restoreProjectData(data) {
+      if (!data || !Array.isArray(data.items)) return;
+      if (data.docName) document.getElementById('docName').value = data.docName;
+      state.pageBg = data.pageBg || '#ffffff';
+      applyCanvasDimensions(data.pageW || 794, data.pageH || 1588);
 
       state.items = data.items.map(it => {
         const restored = { ...it };
@@ -2110,6 +2130,7 @@
         return restored;
       });
       state.selectedId = null;
+      autoGrowPageForItems();
       syncUI();
       render();
     }
@@ -2215,7 +2236,7 @@
         name: s.name,
         shapeType: shapeId,
         x: Math.round((state.pageW - w) / 2),
-        y: Math.round((state.pageH - h) / 2),
+        y: Math.round(state.pageH * 0.25),
         w,
         h,
         rotation: 0,
@@ -2239,6 +2260,7 @@
       state.items.push(item);
       state.selectedId = item.id;
       setMode('select');
+      autoGrowPageForItems();
       syncUI();
       render();
       setStatus(`Added shape: ${s.name}`);
@@ -2246,14 +2268,15 @@
 
     function addTextLayer() {
       saveHistory();
+      const w = Math.min(580, state.pageW - 120);
       const item = {
         id: uid(),
         type: 'text',
-        name: 'Logo Text',
+        name: 'Document Text',
         text: 'ARTISO',
-        x: Math.round(state.pageW * 0.25),
-        y: Math.round(state.pageH * 0.44),
-        w: 540,
+        x: Math.round((state.pageW - w) / 2),
+        y: Math.round(state.pageH * 0.16),
+        w,
         h: 100,
         rotation: 0,
         flipH: false,
@@ -2267,8 +2290,8 @@
         strokeWidth: 2,
         shadowBlur: state.shadowBlur,
         fontFamily: state.fontFamily,
-        fontSize: 76,
-        letterSpacing: 4,
+        fontSize: 64,
+        letterSpacing: 3,
         bold: true,
         italic: false,
         underline: false,
@@ -2283,6 +2306,7 @@
       state.items.push(item);
       state.selectedId = item.id;
       setMode('select');
+      autoGrowPageForItems();
       syncUI();
       render();
       openTextEditor(item);
@@ -2312,7 +2336,7 @@
           src: dataUrl,
           imgEl: img,
           x: Math.round((state.pageW - w) / 2),
-          y: Math.round((state.pageH - h) / 2),
+          y: Math.round(state.pageH * 0.22),
           w,
           h,
           rotation: 0,
@@ -2328,6 +2352,7 @@
         state.items.push(item);
         state.selectedId = item.id;
         setMode('select');
+        autoGrowPageForItems();
         syncUI();
         render();
         setStatus(`Inserted "${labelName}" onto artboard`);
@@ -2644,7 +2669,7 @@
       }
 
       if (state.showSafeZone) {
-        const pad = Math.round(Math.min(canvas.width, canvas.height) * 0.06);
+        const pad = Math.round(Math.min(canvas.width, canvas.height) * 0.05);
         ctx.save();
         ctx.strokeStyle = 'rgba(148, 163, 184, 0.42)';
         ctx.setLineDash([5, 5]);
@@ -2827,6 +2852,7 @@
       editingTextItem.h = Math.max(60, Math.round(lines.length * editingTextItem.fontSize * 1.32 + 16));
       textPop.style.display = 'none';
       editingTextItem = null;
+      autoGrowPageForItems();
       syncUI();
       render();
     }
@@ -2919,6 +2945,7 @@
         currentDrawPath.w = Math.max(10, maxX - minX);
         currentDrawPath.h = Math.max(10, maxY - minY);
         currentDrawPath.points = currentDrawPath.rawPoints.map(p => ({ x: p.x - minX, y: p.y - minY }));
+        autoGrowPageForItems();
         render();
         return;
       }
@@ -2962,6 +2989,7 @@
         if (item.type === 'shape') refreshShapeRaster(item);
       }
 
+      autoGrowPageForItems();
       syncUI();
       render();
     }
@@ -2969,6 +2997,7 @@
     function onPointerUp() {
       if (currentDrawPath) {
         currentDrawPath = null;
+        autoGrowPageForItems();
         syncUI();
         render();
       }
@@ -2994,18 +3023,16 @@
     }
 
     function applyZoom(z) {
-      state.zoom = Math.max(0.2, Math.min(2.5, z));
-      pageFrame.style.transformOrigin = 'center center';
+      state.zoom = Math.max(0.25, Math.min(2.5, z));
+      pageFrame.style.transformOrigin = 'top center';
       pageFrame.style.transform = `scale(${state.zoom})`;
       document.getElementById('zoomTxt').textContent = Math.round(state.zoom * 100) + '%';
     }
 
     function fitArtboardToScreen() {
-      const pad = window.innerWidth <= 768 ? 24 : 56;
-      const availW = Math.max(220, canvasStage.clientWidth - pad);
-      const availH = Math.max(220, canvasStage.clientHeight - pad);
-      const scale = Math.min(availW / state.pageW, availH / state.pageH, 1);
-      applyZoom(scale);
+      const availW = Math.max(260, canvasStage.clientWidth - 48);
+      const scale = Math.min(availW / state.pageW, 1);
+      applyZoom(Math.max(0.45, scale));
     }
 
     function applyToSelected(fn) {
@@ -3014,6 +3041,7 @@
       saveHistory();
       fn(sel);
       if (sel.type === 'shape') refreshShapeRaster(sel);
+      autoGrowPageForItems();
       syncUI();
       render();
     }
@@ -3525,7 +3553,7 @@
         const img = new Image();
         img.onload = () => {
           saveHistory();
-          const scale = Math.min((state.pageW * 0.55) / img.width, (state.pageH * 0.55) / img.height, 1);
+          const scale = Math.min((state.pageW * 0.55) / img.width, 480 / img.height, 1);
           const w = Math.round(img.width * scale);
           const h = Math.round(img.height * scale);
           const item = {
@@ -3535,7 +3563,7 @@
             src: ev.target.result,
             imgEl: img,
             x: Math.round((state.pageW - w) / 2),
-            y: Math.round((state.pageH - h) / 2),
+            y: Math.round(state.pageH * 0.25),
             w,
             h,
             rotation: 0,
@@ -3551,6 +3579,7 @@
           state.items.push(item);
           state.selectedId = item.id;
           setMode('select');
+          autoGrowPageForItems();
           syncUI();
           render();
         };
@@ -3733,10 +3762,11 @@
       const sel = getSelected();
       if (!sel) return;
       saveHistory();
-      const copy = { ...sel, id: uid(), x: sel.x + 28, y: sel.y + 28, name: (sel.name || 'Item') + ' Copy' };
+      const copy = { ...sel, id: uid(), x: sel.x + 28, y: sel.y + 60, name: (sel.name || 'Item') + ' Copy' };
       if (copy.type === 'shape') refreshShapeRaster(copy);
       state.items.push(copy);
       state.selectedId = copy.id;
+      autoGrowPageForItems();
       syncUI();
       render();
     });
@@ -3776,14 +3806,7 @@
     // Artboard & Zoom
     function setArtboardSize(w, h) {
       saveHistory();
-      state.pageW = Math.max(128, w);
-      state.pageH = Math.max(128, h);
-      canvas.width = state.pageW;
-      canvas.height = state.pageH;
-      pageFrame.style.width = state.pageW + 'px';
-      pageFrame.style.height = state.pageH + 'px';
-      document.getElementById('pageWInp').value = state.pageW;
-      document.getElementById('pageHInp').value = state.pageH;
+      applyCanvasDimensions(w, h);
       fitArtboardToScreen();
       render();
     }
@@ -3795,8 +3818,8 @@
 
     document.getElementById('applyPageSizeBtn').addEventListener('click', () => {
       setArtboardSize(
-        parseInt(document.getElementById('pageWInp').value, 10) || 1080,
-        parseInt(document.getElementById('pageHInp').value, 10) || 1080
+        parseInt(document.getElementById('pageWInp').value, 10) || 794,
+        parseInt(document.getElementById('pageHInp').value, 10) || 1588
       );
     });
 
@@ -3863,6 +3886,7 @@
       } catch (e) {}
     }
 
+    autoGrowPageForItems();
     fitArtboardToScreen();
     syncUI();
     render();
