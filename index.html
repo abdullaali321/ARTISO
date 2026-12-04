@@ -1,0 +1,3820 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Nigarva — Design, Typography & Code Studio</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;700&family=Amiri:ital,wght@0,400;0,700;1,400;1,700&family=Aref+Ruqaa:wght@400;700&family=Cairo:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,700;1,400;1,700&family=IBM+Plex+Sans+Arabic:wght@400;700&family=JetBrains+Mono:ital,wght@0,400;0,700;1,400;1,700&family=Lateef&family=Lobster&family=Marhey:wght@400;700&family=Montserrat:ital,wght@0,400;0,700;1,400;1,700&family=Noto+Kufi+Arabic:wght@400;700&family=Noto+Naskh+Arabic:wght@400;700&family=Noto+Sans+Arabic:wght@400;700&family=Pacifico&family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=Rakkas&family=Reem+Kufi:wght@400;700&family=Roboto:ital,wght@0,400;0,700;1,400;1,700&family=Rubik:ital,wght@0,400;0,700;1,400;1,700&family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Arial, sans-serif;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #141418;
+      color: #f4f4f5;
+    }
+
+    .mega-app {
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      height: 100vh;
+    }
+
+    /* Multi-Section Top Ribbon */
+    .ribbon-bar {
+      background: #0e0e12;
+      border-bottom: 1px solid #27272f;
+      display: flex;
+      flex-direction: row;
+      align-items: stretch;
+      flex-wrap: wrap;
+      padding: 5px 8px;
+      gap: 6px;
+      z-index: 70;
+    }
+
+    .brand-badge {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 0 10px;
+      background: linear-gradient(135deg, #1d4ed8, #4f46e5);
+      border-radius: 6px;
+      font-weight: 800;
+      font-size: 13px;
+      letter-spacing: 0.5px;
+      color: #ffffff;
+      flex-shrink: 0;
+    }
+
+    .ribbon-sec {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: #191920;
+      border: 1px solid #2b2b36;
+      border-radius: 6px;
+      padding: 4px 6px 5px;
+      flex-shrink: 0;
+      position: relative;
+    }
+
+    .ribbon-title {
+      font-size: 9px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: #9ca3af;
+      margin-bottom: 3px;
+    }
+
+    .ribbon-row {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      gap: 3px;
+    }
+
+    .doc-box {
+      width: 114px;
+      height: 25px;
+      padding: 0 6px;
+      border: 1px solid #3f3f4e;
+      border-radius: 4px;
+      background: #0e0e12;
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    button, label.r-lbl {
+      height: 25px;
+      padding: 0 7px;
+      border: 1px solid #2e2e3a;
+      border-radius: 4px;
+      background: #22222c;
+      color: #f4f4f5;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      flex-direction: row;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      white-space: nowrap;
+      user-select: none;
+    }
+
+    button:hover, label.r-lbl:hover {
+      background: #323240;
+      border-color: #4f46e5;
+      color: #ffffff;
+    }
+
+    button.active, label.r-lbl.active {
+      background: #3b82f6;
+      border-color: #60a5fa;
+      color: #ffffff;
+    }
+
+    button.accent-pub {
+      background: #2563eb;
+      border-color: #3b82f6;
+      color: #ffffff;
+    }
+
+    button.accent-pub:hover {
+      background: #1d4ed8;
+    }
+
+    button.code-trigger-btn {
+      background: #065f46;
+      border-color: #10b981;
+      color: #ecfdf5;
+    }
+
+    button.code-trigger-btn:hover {
+      background: #047857;
+    }
+
+    button.form-trigger-btn {
+      background: #3730a3;
+      border-color: #818cf8;
+      color: #eef2ff;
+    }
+
+    button.form-trigger-btn:hover {
+      background: #312e81;
+    }
+
+    button.publish-trigger-btn {
+      background: #7c2d12;
+      border-color: #fb923c;
+      color: #ffedd5;
+    }
+
+    button.publish-trigger-btn:hover {
+      background: #9a3412;
+    }
+
+    /* Section Popover Menus */
+    .pop-wrap {
+      position: relative;
+    }
+
+    .pop-menu {
+      display: none;
+      position: absolute;
+      top: 29px;
+      left: 0;
+      background: #14141a;
+      border: 1px solid #3b3b4b;
+      border-radius: 8px;
+      padding: 8px;
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.72);
+      z-index: 250;
+    }
+
+    .pop-menu.open {
+      display: block;
+    }
+
+    .shapes-72-menu {
+      width: 344px;
+      max-height: 410px;
+      overflow-y: auto;
+    }
+
+    .shape-filter-row {
+      display: flex;
+      gap: 4px;
+      margin-bottom: 6px;
+      flex-wrap: wrap;
+    }
+
+    .shape-filter-row button {
+      height: 21px;
+      font-size: 10px;
+      padding: 0 6px;
+    }
+
+    .shape-search-box {
+      width: 100%;
+      height: 24px;
+      border-radius: 4px;
+      border: 1px solid #323240;
+      background: #0e0e12;
+      color: #f4f4f5;
+      font-size: 11px;
+      padding: 0 7px;
+      margin-bottom: 7px;
+    }
+
+    .shapes-36-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 5px;
+    }
+
+    .shape-tile {
+      width: 44px;
+      height: 44px;
+      padding: 4px;
+      border-radius: 6px;
+      background: #1f1f29;
+      border: 1px solid #323240;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .shape-tile:hover {
+      background: #2563eb;
+      border-color: #60a5fa;
+    }
+
+    .shape-tile svg {
+      width: 26px;
+      height: 26px;
+      fill: #f4f4f5;
+      stroke: #f4f4f5;
+      stroke-width: 1.5;
+    }
+
+    .pop-list {
+      width: 225px;
+    }
+
+    .pop-list.open {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .pop-list button, .pop-list label.r-lbl {
+      width: 100%;
+      justify-content: flex-start;
+      height: 28px;
+      padding: 0 8px;
+    }
+
+    .zoom-txt {
+      min-width: 36px;
+      text-align: center;
+      font-size: 11px;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    /* Modals / Drawers */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.78);
+      z-index: 400;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      overflow-y: auto;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .studio-modal-box {
+      width: 100%;
+      max-width: 1020px;
+      max-height: 92vh;
+      background: #111116;
+      border: 1px solid #334155;
+      border-radius: 12px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.9);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .studio-modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 11px 16px;
+      background: #171722;
+      border-bottom: 1px solid #2c2c3c;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .studio-modal-title {
+      font-size: 13px;
+      font-weight: 800;
+      color: #34d399;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .studio-modal-title.indigo {
+      color: #a5b4fc;
+    }
+
+    .studio-modal-title.orange {
+      color: #fdba74;
+    }
+
+    .code-presets-row {
+      display: flex;
+      gap: 5px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .code-body-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      min-height: 320px;
+      overflow-y: auto;
+    }
+
+    .code-editor-area {
+      width: 100%;
+      height: 340px;
+      background: #0b0b0f;
+      color: #a7f3d0;
+      border: none;
+      border-right: 1px solid #2e2e3e;
+      padding: 12px;
+      font-family: 'JetBrains Mono', 'Courier New', monospace;
+      font-size: 12px;
+      line-height: 1.5;
+      resize: none;
+      outline: none;
+    }
+
+    .code-preview-pane {
+      background-image: linear-gradient(45deg, #1e1e28 25%, transparent 25%),
+                        linear-gradient(-45deg, #1e1e28 25%, transparent 25%),
+                        linear-gradient(45deg, transparent 75%, #1e1e28 75%),
+                        linear-gradient(-45deg, transparent 75%, #1e1e28 75%);
+      background-size: 16px 16px;
+      background-position: 0 0, 0 8px, 8px -8px, -8px 0px;
+      background-color: #14141c;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      position: relative;
+    }
+
+    .code-preview-box {
+      width: 210px;
+      height: 210px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .code-preview-box svg {
+      max-width: 100%;
+      max-height: 100%;
+    }
+
+    .code-status-msg {
+      margin-top: 8px;
+      font-size: 11px;
+      color: #cbd5e1;
+      text-align: center;
+    }
+
+    .studio-modal-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 16px;
+      background: #171722;
+      border-top: 1px solid #2c2c3c;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Professional Step-Card Logo Builder Form */
+    .form-step-tabs {
+      display: flex;
+      gap: 6px;
+      padding: 8px 14px;
+      background: #13131b;
+      border-bottom: 1px solid #262634;
+      flex-wrap: wrap;
+    }
+
+    .step-tab-btn {
+      height: 26px;
+      padding: 0 11px;
+      font-size: 11px;
+      border-radius: 999px;
+      background: #1e1e2a;
+      border-color: #323244;
+    }
+
+    .step-tab-btn.active {
+      background: #4f46e5;
+      border-color: #818cf8;
+      color: #ffffff;
+    }
+
+    .logo-form-grid {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      overflow-y: auto;
+      max-height: 72vh;
+    }
+
+    .logo-form-fields {
+      padding: 14px;
+      border-right: 1px solid #2c2c3c;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .form-section-card {
+      background: #161620;
+      border: 1px solid #292938;
+      border-radius: 9px;
+      padding: 11px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .form-sec-header {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: #a5b4fc;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .f-group {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .f-group label {
+      font-size: 11px;
+      font-weight: 700;
+      color: #cbd5e1;
+    }
+
+    .f-input, .f-select, .f-textarea {
+      width: 100%;
+      border: 1px solid #334155;
+      border-radius: 6px;
+      background: #0b0b0f;
+      color: #f8fafc;
+      font-size: 12px;
+      padding: 7px 9px;
+    }
+
+    .f-textarea {
+      min-height: 54px;
+      resize: vertical;
+    }
+
+    .f-row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .f-row-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .palette-list {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px;
+    }
+
+    .palette-chip {
+      height: 30px;
+      justify-content: flex-start;
+      padding: 0 8px;
+      background: #1d1d29;
+      border: 1px solid #333344;
+      border-radius: 6px;
+      font-size: 10.5px;
+      gap: 6px;
+    }
+
+    .palette-dots {
+      display: inline-flex;
+      gap: 3px;
+    }
+
+    .palette-dots i {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      display: inline-block;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+    }
+
+    .quick-chips-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .quick-chip {
+      height: 22px;
+      padding: 0 8px;
+      font-size: 10px;
+      border-radius: 999px;
+      background: #1f1f2d;
+      border-color: #36364c;
+      color: #cbd5e1;
+    }
+
+    .quick-chip.active {
+      background: #2563eb;
+      border-color: #60a5fa;
+      color: #ffffff;
+    }
+
+    .color-pick-card {
+      background: #101017;
+      border: 1px solid #2b2b3a;
+      border-radius: 6px;
+      padding: 6px 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .color-pick-card span {
+      font-size: 11px;
+      color: #e2e8f0;
+      font-weight: 600;
+    }
+
+    .logo-form-preview {
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      justify-content: space-between;
+      background: #12121a;
+      gap: 10px;
+    }
+
+    .preview-mode-bar {
+      display: flex;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+
+    .preview-mode-bar button {
+      flex: 1;
+      height: 23px;
+      font-size: 10px;
+      padding: 0 6px;
+    }
+
+    .multi-preview-stage {
+      display: grid;
+      grid-template-columns: 1fr 84px;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .main-logo-stage {
+      height: 185px;
+      border-radius: 10px;
+      border: 1px solid #334155;
+      background: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px;
+    }
+
+    .main-logo-stage.dark-bg {
+      background: #0b0f19;
+    }
+
+    .main-logo-stage.trans-bg {
+      background-image: linear-gradient(45deg, #e4e4e7 25%, transparent 25%),
+                        linear-gradient(-45deg, #e4e4e7 25%, transparent 25%),
+                        linear-gradient(45deg, transparent 75%, #e4e4e7 75%),
+                        linear-gradient(-45deg, transparent 75%, #e4e4e7 75%);
+      background-size: 14px 14px;
+      background-position: 0 0, 0 7px, 7px -7px, -7px 0px;
+      background-color: #ffffff;
+    }
+
+    .main-logo-stage svg {
+      max-width: 100%;
+      max-height: 100%;
+    }
+
+    .side-variants-col {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .mini-variant-box {
+      height: 88px;
+      border-radius: 8px;
+      border: 1px solid #334155;
+      background: #0f172a;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 4px;
+      gap: 2px;
+    }
+
+    .mini-variant-box svg {
+      width: 44px;
+      height: 44px;
+    }
+
+    .mini-variant-box span {
+      font-size: 9px;
+      color: #94a3b8;
+      font-weight: 700;
+    }
+
+    .contrast-badge {
+      font-size: 10.5px;
+      padding: 5px 8px;
+      border-radius: 6px;
+      background: #172554;
+      border: 1px solid #3b82f6;
+      color: #dbeafe;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .contrast-badge.warn {
+      background: #451a03;
+      border-color: #f59e0b;
+      color: #fef3c7;
+    }
+
+    .generated-svg-code-mini {
+      width: 100%;
+      height: 98px;
+      background: #09090d;
+      color: #93c5fd;
+      border: 1px solid #293548;
+      border-radius: 6px;
+      padding: 8px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10.5px;
+      resize: vertical;
+    }
+
+    /* Publish Modal */
+    .publish-grid {
+      padding: 14px;
+      overflow-y: auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .pub-card {
+      background: #171721;
+      border: 1px solid #2e2e3e;
+      border-radius: 8px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .pub-card h4 {
+      font-size: 12px;
+      color: #f8fafc;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .pub-card p {
+      font-size: 11px;
+      color: #94a3b8;
+      line-height: 1.45;
+    }
+
+    .pub-snippet {
+      width: 100%;
+      height: 120px;
+      background: #0a0a0e;
+      color: #fcd34d;
+      border: 1px solid #2e2e3e;
+      border-radius: 6px;
+      padding: 8px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10.5px;
+      resize: vertical;
+    }
+
+    /* Mobile Panel Toggle Bar */
+    .mobile-dock-bar {
+      display: none;
+    }
+
+    /* Main Workspace */
+    .main-area {
+      display: flex;
+      flex-direction: row;
+      flex: 1;
+      min-height: 0;
+      width: 100%;
+      overflow: hidden;
+    }
+
+    .left-dock, .right-dock {
+      width: 274px;
+      min-width: 274px;
+      height: 100%;
+      background: #ffffff;
+      color: #0f172a;
+      overflow-y: auto;
+      padding-bottom: 24px;
+    }
+
+    .left-dock {
+      border-right: 1px solid #cbd5e1;
+    }
+
+    .right-dock {
+      border-left: 1px solid #cbd5e1;
+    }
+
+    .dock-block {
+      padding: 10px 12px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .dock-title {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      color: #1e293b;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .tiny-btn {
+      height: 20px;
+      padding: 0 6px;
+      font-size: 10px;
+      background: #f1f5f9;
+      color: #0f172a;
+      border: 1px solid #cbd5e1;
+    }
+
+    .tiny-btn:hover {
+      background: #e2e8f0;
+      color: #0f172a;
+    }
+
+    .p-row {
+      margin-bottom: 8px;
+    }
+
+    .p-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      font-weight: 600;
+      color: #475569;
+      margin-bottom: 3px;
+    }
+
+    .swatches {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+
+    .sw-btn {
+      width: 20px;
+      min-width: 20px;
+      height: 20px;
+      padding: 0;
+      border-radius: 50%;
+      border: 1px solid #cbd5e1;
+    }
+
+    .sw-btn.active {
+      outline: 2px solid #2563eb;
+      outline-offset: 2px;
+    }
+
+    input[type="color"] {
+      width: 26px;
+      height: 25px;
+      border: 1px solid #cbd5e1;
+      border-radius: 4px;
+      padding: 0;
+      background: #ffffff;
+      cursor: pointer;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      cursor: pointer;
+    }
+
+    select {
+      width: 100%;
+      height: 28px;
+      border: 1px solid #cbd5e1;
+      border-radius: 4px;
+      background: #f8fafc;
+      color: #0f172a;
+      font-size: 11px;
+      padding: 0 6px;
+      margin-bottom: 5px;
+    }
+
+    optgroup {
+      font-weight: 700;
+      color: #1e293b;
+      background: #e2e8f0;
+    }
+
+    option {
+      background: #ffffff;
+      color: #0f172a;
+    }
+
+    .strip-btns {
+      display: flex;
+      gap: 4px;
+    }
+
+    .strip-btns button {
+      flex: 1;
+      padding: 0;
+      background: #f8fafc;
+      color: #0f172a;
+      border: 1px solid #cbd5e1;
+    }
+
+    .strip-btns button:hover {
+      background: #e2e8f0;
+      color: #0f172a;
+    }
+
+    .strip-btns button.active {
+      background: #2563eb;
+      color: #ffffff;
+      border-color: #2563eb;
+    }
+
+    .dims-panel {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 7px;
+      margin-bottom: 8px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5px;
+      margin-bottom: 5px;
+    }
+
+    .grid-2 label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 4px;
+      padding: 3px 6px;
+      font-size: 10px;
+      font-weight: 700;
+      color: #334155;
+    }
+
+    .grid-2 input {
+      width: 50px;
+      border: none;
+      text-align: right;
+      font-size: 11px;
+      font-weight: 700;
+      background: transparent;
+      color: #0f172a;
+    }
+
+    .grid-2 button {
+      background: #f8fafc;
+      color: #0f172a;
+      border: 1px solid #cbd5e1;
+    }
+
+    .grid-2 button:hover {
+      background: #e2e8f0;
+      color: #0f172a;
+    }
+
+    .blend-dd {
+      width: 64px;
+      height: 18px;
+      margin: 0;
+      padding: 0;
+      border: none;
+      background: transparent;
+      font-size: 10px;
+      font-weight: 700;
+    }
+
+    .layers-list {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .l-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 5px 7px;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 5px;
+      font-size: 11px;
+      cursor: pointer;
+    }
+
+    .l-row.active {
+      background: #dbeafe;
+      border-color: #2563eb;
+    }
+
+    .l-row span {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      max-width: 110px;
+      font-weight: 600;
+    }
+
+    .l-actions {
+      display: flex;
+      gap: 3px;
+    }
+
+    .l-actions button {
+      width: 21px;
+      min-width: 21px;
+      height: 21px;
+      padding: 0;
+      font-size: 10px;
+      background: #ffffff;
+      color: #0f172a;
+      border: 1px solid #cbd5e1;
+    }
+
+    .l-actions button.locked-on {
+      background: #fef3c7;
+      border-color: #f59e0b;
+      color: #92400e;
+    }
+
+    /* Center Canvas Stage */
+    .canvas-stage {
+      flex: 1;
+      height: 100%;
+      background: #23232c;
+      overflow: auto;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 24px;
+      position: relative;
+    }
+
+    .page-frame {
+      position: relative;
+      background-image: linear-gradient(45deg, #e4e4e7 25%, transparent 25%),
+                        linear-gradient(-45deg, #e4e4e7 25%, transparent 25%),
+                        linear-gradient(45deg, transparent 75%, #e4e4e7 75%),
+                        linear-gradient(-45deg, transparent 75%, #e4e4e7 75%);
+      background-size: 20px 20px;
+      background-position: 0 0, 0 10px, 10px -10px, -10px 0px;
+      background-color: #ffffff;
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.58);
+      transform-origin: top left;
+      flex-shrink: 0;
+    }
+
+    canvas {
+      display: block;
+      touch-action: none;
+    }
+
+    .text-pop {
+      position: absolute;
+      display: none;
+      border: 2px solid #2563eb;
+      background: #ffffff;
+      color: #0f172a;
+      padding: 6px;
+      resize: none;
+      z-index: 90;
+      line-height: 1.3;
+    }
+
+    .status-pill {
+      position: fixed;
+      bottom: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(14, 14, 18, 0.92);
+      color: #e2e8f0;
+      border: 1px solid #334155;
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-size: 11px;
+      z-index: 120;
+      pointer-events: none;
+    }
+
+    @media (max-width: 1024px) {
+      .left-dock, .right-dock {
+        width: 220px;
+        min-width: 220px;
+      }
+      .canvas-stage {
+        padding: 14px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      html, body {
+        overflow-y: auto;
+        height: auto;
+        min-height: 100vh;
+      }
+
+      .mega-app {
+        height: auto;
+        min-height: 100vh;
+      }
+
+      .ribbon-bar {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        padding: 6px;
+      }
+
+      .pop-menu {
+        position: fixed;
+        top: 64px;
+        left: 10px;
+        right: 10px;
+        width: auto;
+        max-width: calc(100vw - 20px);
+      }
+
+      .code-body-grid, .logo-form-grid, .publish-grid, .palette-list, .multi-preview-stage {
+        grid-template-columns: 1fr;
+      }
+
+      .logo-form-fields {
+        border-right: none;
+        border-bottom: 1px solid #2c2c3c;
+      }
+
+      .code-editor-area {
+        height: 200px;
+        border-right: none;
+        border-bottom: 1px solid #2e2e3e;
+      }
+
+      .mobile-dock-bar {
+        display: flex;
+        gap: 5px;
+        padding: 6px 8px;
+        background: #14141a;
+        border-bottom: 1px solid #27272f;
+        position: sticky;
+        top: 0;
+        z-index: 65;
+        overflow-x: auto;
+      }
+
+      .mobile-dock-bar button {
+        flex: 1;
+        height: 30px;
+      }
+
+      .main-area {
+        flex-direction: column;
+        overflow: visible;
+        height: auto;
+      }
+
+      .canvas-stage {
+        order: 1;
+        width: 100%;
+        min-height: 54vh;
+        padding: 12px;
+        overflow: auto;
+      }
+
+      .left-dock, .right-dock {
+        width: 100%;
+        min-width: 100%;
+        height: auto;
+        border-right: none;
+        border-left: none;
+        border-top: 1px solid #cbd5e1;
+      }
+
+      .left-dock {
+        order: 2;
+      }
+
+      .right-dock {
+        order: 3;
+      }
+
+      .left-dock.mob-hide,
+      .right-dock.mob-hide {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="mega-app">
+
+    <!-- Multi-Section Top Ribbon -->
+    <header class="ribbon-bar">
+
+      <div class="brand-badge">
+        <i class="fa-solid fa-layer-group"></i>
+        <span>NIGARVA</span>
+      </div>
+
+      <!-- 1. File & History Section -->
+      <div class="ribbon-sec">
+        <div class="ribbon-title">1. File & History</div>
+        <div class="ribbon-row">
+          <input id="docName" class="doc-box" type="text" value="Nigarva_Design" />
+          <button id="undoBtn" type="button" title="Undo"><i class="fa-solid fa-rotate-left"></i></button>
+          <button id="redoBtn" type="button" title="Redo"><i class="fa-solid fa-rotate-right"></i></button>
+          <div class="pop-wrap">
+            <button id="fileMenuBtn" class="menu-trigger" data-menu="fileMenu" type="button">
+              <i class="fa-solid fa-folder"></i><span>More</span><i class="fa-solid fa-chevron-down" style="font-size:8px;"></i>
+            </button>
+            <div id="fileMenu" class="pop-menu pop-list">
+              <button id="saveJsonBtn" type="button"><i class="fa-solid fa-floppy-disk"></i><span>Save Project (.json)</span></button>
+              <label class="r-lbl">
+                <i class="fa-regular fa-folder-open"></i><span>Open Project (.json)</span>
+                <input id="openJsonInput" type="file" accept=".json" hidden />
+              </label>
+              <button id="autoSaveToggleBtn" type="button"><i class="fa-solid fa-clock-rotate-left"></i><span>Auto-Save: ON</span></button>
+              <button id="clearAllBtn" type="button"><i class="fa-regular fa-trash-can"></i><span>Clear Artboard</span></button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. Text & Logo Type Section -->
+      <div class="ribbon-sec">
+        <div class="ribbon-title">2. Text & Type</div>
+        <div class="ribbon-row">
+          <button id="addTextBtn" type="button"><i class="fa-solid fa-font"></i><span>Add Text</span></button>
+          <button id="quickBoldBtn" type="button" title="Bold"><i class="fa-solid fa-bold"></i></button>
+          <button id="quickItalicBtn" type="button" title="Italic"><i class="fa-solid fa-italic"></i></button>
+          <div class="pop-wrap">
+            <button id="typeMenuBtn" class="menu-trigger" data-menu="typeMenu" type="button">
+              <span>Align</span><i class="fa-solid fa-chevron-down" style="font-size:8px;"></i>
+            </button>
+            <div id="typeMenu" class="pop-menu pop-list">
+              <button class="pop-align" data-align="left" type="button"><i class="fa-solid fa-align-left"></i><span>Align Left</span></button>
+              <button class="pop-align" data-align="center" type="button"><i class="fa-solid fa-align-center"></i><span>Align Center</span></button>
+              <button class="pop-align" data-align="right" type="button"><i class="fa-solid fa-align-right"></i><span>Align Right</span></button>
+              <button id="dirRtlBtn" type="button"><i class="fa-solid fa-right-to-bracket"></i><span>Direction: RTL</span></button>
+              <button id="dirLtrBtn" type="button"><i class="fa-solid fa-left-to-bracket"></i><span>Direction: LTR</span></button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. 72 Shapes Section -->
+      <div class="ribbon-sec">
+        <div class="ribbon-title">3. Shapes (72+)</div>
+        <div class="ribbon-row">
+          <button class="mode-btn active" data-mode="select" type="button"><i class="fa-solid fa-arrow-pointer"></i><span>Select</span></button>
+          <div class="pop-wrap">
+            <button id="shapesBtn" class="menu-trigger" data-menu="shapesMenu" type="button">
+              <i class="fa-solid fa-shapes"></i><span>72 Shapes</span><i class="fa-solid fa-chevron-down" style="font-size:8px;"></i>
+            </button>
+            <div id="shapesMenu" class="pop-menu shapes-72-menu">
+              <input id="shapeSearchInput" class="shape-search-box" type="text" placeholder="Search shape or category..." />
+              <div class="shape-filter-row">
+                <button type="button" class="shape-cat-btn active" data-cat="all">All (72)</button>
+                <button type="button" class="shape-cat-btn" data-cat="geo">Geo</button>
+                <button type="button" class="shape-cat-btn" data-cat="badge">Badges</button>
+                <button type="button" class="shape-cat-btn" data-cat="arrow">Arrows</button>
+                <button type="button" class="shape-cat-btn" data-cat="nature">Nature & UI</button>
+              </div>
+              <div id="shapes36Grid" class="shapes-36-grid"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4. Logo Form & Code Studio Section -->
+      <div class="ribbon-sec">
+        <div class="ribbon-title">4. Logo Form & Code</div>
+        <div class="ribbon-row">
+          <button id="openLogoFormBtn" class="form-trigger-btn" type="button">
+            <i class="fa-solid fa-wand-magic-sparkles"></i><span>Logo Form</span>
+          </button>
+          <button id="openCodeStudioBtn" class="code-trigger-btn" type="button">
+            <i class="fa-solid fa-code"></i><span>Code / SVG</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 5. Draw, Brush & Image Section -->
+      <div class="ribbon-sec">
+        <div class="ribbon-title">5. Brush & Image</div>
+        <div class="ribbon-row">
+          <button class="mode-btn" data-mode="draw" type="button"><i class="fa-solid fa-pen-nib"></i><span>Brush</span></button>
+          <button class="mode-btn" data-mode="eraser" type="button"><i class="fa-solid fa-eraser"></i><span>Eraser</span></button>
+          <label class="r-lbl">
+            <i class="fa-regular fa-image"></i><span>Image</span>
+            <input id="imgUpload" type="file" accept="image/*" hidden />
+          </label>
+          <div class="pop-wrap">
+            <button id="canvasOptBtn" class="menu-trigger" data-menu="canvasOptMenu" type="button">
+              <span>Guides</span><i class="fa-solid fa-chevron-down" style="font-size:8px;"></i>
+            </button>
+            <div id="canvasOptMenu" class="pop-menu pop-list">
+              <button id="toggleGridMenuBtn" type="button"><i class="fa-solid fa-border-all"></i><span>Toggle Grid</span></button>
+              <button id="toggleCenterGuidesBtn" type="button"><i class="fa-solid fa-crosshairs"></i><span>Center Crosshair</span></button>
+              <button id="toggleSafeZoneBtn" type="button"><i class="fa-regular fa-square"></i><span>Safe Zone Margin: ON</span></button>
+              <button id="toggleSnapBtn" type="button"><i class="fa-solid fa-magnet"></i><span>Snap to Center: OFF</span></button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 6. Transform & Arrange Section -->
+      <div class="ribbon-sec">
+        <div class="ribbon-title">6. Transform</div>
+        <div class="ribbon-row">
+          <button id="rotLBtn" type="button" title="-15°"><i class="fa-solid fa-rotate-left"></i><span>-15°</span></button>
+          <button id="rotRBtn" type="button" title="+15°"><i class="fa-solid fa-rotate-right"></i><span>+15°</span></button>
+          <div class="pop-wrap">
+            <button id="transMenuBtn" class="menu-trigger" data-menu="transMenu" type="button">
+              <span>Flip & Order</span><i class="fa-solid fa-chevron-down" style="font-size:8px;"></i>
+            </button>
+            <div id="transMenu" class="pop-menu pop-list">
+              <button id="mFlipH" type="button"><i class="fa-solid fa-arrows-left-right"></i><span>Flip Horizontal</span></button>
+              <button id="mFlipV" type="button"><i class="fa-solid fa-arrows-up-down"></i><span>Flip Vertical</span></button>
+              <button id="mBringFront" type="button"><i class="fa-solid fa-arrow-up"></i><span>Bring Forward</span></button>
+              <button id="mSendBack" type="button"><i class="fa-solid fa-arrow-down"></i><span>Send Backward</span></button>
+              <button id="mDup" type="button"><i class="fa-regular fa-copy"></i><span>Duplicate Layer</span></button>
+              <button id="mDel" type="button"><i class="fa-solid fa-trash"></i><span>Delete Layer</span></button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 7. Effects & Filters Section -->
+      <div class="ribbon-sec">
+        <div class="ribbon-title">7. Effects & FX</div>
+        <div class="ribbon-row">
+          <button id="fxShadowBtn" type="button"><i class="fa-solid fa-clone"></i><span>Shadow</span></button>
+          <button id="fxStrokeBtn" type="button"><i class="fa-regular fa-square-full"></i><span>Outline</span></button>
+          <div class="pop-wrap">
+            <button id="fxMenuBtn" class="menu-trigger" data-menu="fxMenu" type="button">
+              <span>Presets</span><i class="fa-solid fa-chevron-down" style="font-size:8px;"></i>
+            </button>
+            <div id="fxMenu" class="pop-menu pop-list">
+              <button id="presetVivid" type="button"><i class="fa-solid fa-wand-magic-sparkles"></i><span>Vivid Boost</span></button>
+              <button id="presetHighContrast" type="button"><i class="fa-solid fa-circle-half-stroke"></i><span>High Contrast</span></button>
+              <button id="presetSoftBlur" type="button"><i class="fa-solid fa-droplet"></i><span>Soft Depth</span></button>
+              <button id="presetResetFx" type="button"><i class="fa-solid fa-rotate"></i><span>Reset Filters</span></button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 8. View, Export & Publish Section -->
+      <div class="ribbon-sec">
+        <div class="ribbon-title">8. View, Export & Publish</div>
+        <div class="ribbon-row">
+          <button id="zOutBtn" type="button"><i class="fa-solid fa-minus"></i></button>
+          <span id="zoomLabel" class="zoom-txt">65%</span>
+          <button id="zInBtn" type="button"><i class="fa-solid fa-plus"></i></button>
+          <button id="fitViewBtn" type="button" title="Fit to Screen"><i class="fa-solid fa-expand"></i></button>
+          <button id="exportPngBtn" class="accent-pub" type="button"><i class="fa-solid fa-download"></i><span>PNG</span></button>
+          <button id="openPublishModalBtn" class="publish-trigger-btn" type="button"><i class="fa-solid fa-rocket"></i><span>Publish</span></button>
+          <div class="pop-wrap">
+            <button id="expMenuBtn" class="menu-trigger" data-menu="expMenu" type="button">
+              <span>More</span><i class="fa-solid fa-chevron-down" style="font-size:8px;"></i>
+            </button>
+            <div id="expMenu" class="pop-menu pop-list">
+              <button id="expLogoTransBtn" type="button"><i class="fa-solid fa-chess-board"></i><span>Logo PNG (Transparent)</span></button>
+              <button id="expJpgBtn" type="button"><i class="fa-regular fa-file-image"></i><span>Export JPG</span></button>
+              <button id="exp2xPngBtn" type="button"><i class="fa-solid fa-magnifying-glass-plus"></i><span>Export High-Res (2x PNG)</span></button>
+              <button id="printPageBtn" type="button"><i class="fa-solid fa-print"></i><span>Print Sheet</span></button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </header>
+
+    <!-- Professional Step-Card Logo Builder Form Modal -->
+    <div id="logoFormModal" class="modal-backdrop">
+      <div class="studio-modal-box">
+        <div class="studio-modal-head">
+          <div class="studio-modal-title indigo">
+            <i class="fa-solid fa-wand-magic-sparkles"></i>
+            <span>Nigarva Smart Logo Studio Form — Structured Brand & Symbol Configurator</span>
+          </div>
+          <div class="code-presets-row">
+            <button type="button" id="fillDemoFormBtn" class="tiny-btn" style="background:#1e293b;color:#e2e8f0;border-color:#475569;">Load Sample Brand</button>
+            <button type="button" id="closeLogoFormBtn" title="Close"><i class="fa-solid fa-xmark"></i></button>
+          </div>
+        </div>
+
+        <div class="form-step-tabs">
+          <button type="button" class="step-tab-btn active" data-step="all">All Steps</button>
+          <button type="button" class="step-tab-btn" data-step="1">1. Brand Identity</button>
+          <button type="button" class="step-tab-btn" data-step="2">2. Style & Symbol</button>
+          <button type="button" class="step-tab-btn" data-step="3">3. Palette, Type & Rules</button>
+        </div>
+
+        <form id="logoBuilderForm" class="logo-form-grid">
+          <div class="logo-form-fields">
+
+            <!-- Step 1: Brand Identity -->
+            <div class="form-section-card" data-step-card="1">
+              <div class="form-sec-header">
+                <span>Step 1 — Brand Identity</span>
+                <span style="font-size:10px;color:#94a3b8;">Name, Slogan & Domain</span>
+              </div>
+              <div class="f-row-2">
+                <div class="f-group">
+                  <label for="lfBrandName">Brand / Logo Name</label>
+                  <input id="lfBrandName" class="f-input" type="text" value="NIGARVA" placeholder="e.g., NIGARVA or NovaLabs" required />
+                </div>
+                <div class="f-group">
+                  <label for="lfTagline">Tagline / Slogan</label>
+                  <input id="lfTagline" class="f-input" type="text" value="DESIGN & CODE STUDIO" placeholder="Short brand slogan..." />
+                </div>
+              </div>
+              <div class="f-group">
+                <label for="lfIndustry">Industry Sector</label>
+                <select id="lfIndustry" class="f-select">
+                  <option value="tech">Technology & AI</option>
+                  <option value="creative">Design, Media & Creative</option>
+                  <option value="finance">Business, Consulting & Finance</option>
+                  <option value="food">Food, Cafe & Lifestyle</option>
+                  <option value="health">Health, Wellness & Fitness</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Step 2: Style & Symbol -->
+            <div class="form-section-card" data-step-card="2">
+              <div class="form-sec-header">
+                <span>Step 2 — Visual Style & Core Symbol</span>
+                <span style="font-size:10px;color:#94a3b8;">Geometry & Framing</span>
+              </div>
+              <div class="f-row-3">
+                <div class="f-group">
+                  <label for="lfStyle">Logo Style</label>
+                  <select id="lfStyle" class="f-select">
+                    <option value="geometric">Modern Geometric</option>
+                    <option value="minimal">Minimal Line</option>
+                    <option value="emblem">Badge / Emblem</option>
+                    <option value="gradient">Vibrant Gradient</option>
+                  </select>
+                </div>
+                <div class="f-group">
+                  <label for="lfSymbol">Core Symbol</label>
+                  <select id="lfSymbol" class="f-select">
+                    <option value="monogram">Initial Monogram</option>
+                    <option value="diamond">Diamond Node</option>
+                    <option value="orbit">Orbit & Innovation</option>
+                    <option value="crown">Crown Crest</option>
+                  </select>
+                </div>
+                <div class="f-group">
+                  <label for="lfShapeWrap">Container Frame</label>
+                  <select id="lfShapeWrap" class="f-select">
+                    <option value="rounded">Rounded Square</option>
+                    <option value="circle">Circle Badge</option>
+                    <option value="hexagon">Hexagon</option>
+                    <option value="none">Clean Icon (No Frame)</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <!-- Step 3: Brand Palettes, Typography & Requirements -->
+            <div class="form-section-card" data-step-card="3">
+              <div class="form-sec-header">
+                <span>Step 3 — Brand Palettes, Font & Requirements</span>
+                <span style="font-size:10px;color:#94a3b8;">1-Click Palettes & Custom Rules</span>
+              </div>
+
+              <div class="f-group">
+                <label>Curated Brand Color Palettes</label>
+                <div class="palette-list">
+                  <button type="button" class="palette-chip" data-p1="#2563eb" data-p2="#10b981" data-pt="#0f172a">
+                    <span class="palette-dots"><i style="background:#2563eb"></i><i style="background:#10b981"></i></span>
+                    <span>Cobalt & Mint Tech</span>
+                  </button>
+                  <button type="button" class="palette-chip" data-p1="#4f46e5" data-p2="#ec4899" data-pt="#111827">
+                    <span class="palette-dots"><i style="background:#4f46e5"></i><i style="background:#ec4899"></i></span>
+                    <span>Indigo & Rose Studio</span>
+                  </button>
+                  <button type="button" class="palette-chip" data-p1="#ea580c" data-p2="#eab308" data-pt="#1c1917">
+                    <span class="palette-dots"><i style="background:#ea580c"></i><i style="background:#eab308"></i></span>
+                    <span>Amber & Flame Energy</span>
+                  </button>
+                  <button type="button" class="palette-chip" data-p1="#0f766e" data-p2="#0284c7" data-pt="#0f172a">
+                    <span class="palette-dots"><i style="background:#0f766e"></i><i style="background:#0284c7"></i></span>
+                    <span>Teal & Ocean Trust</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="f-row-3">
+                <div class="color-pick-card">
+                  <span>Primary</span>
+                  <input id="lfColorPrimary" type="color" value="#2563eb" />
+                </div>
+                <div class="color-pick-card">
+                  <span>Secondary</span>
+                  <input id="lfColorSecondary" type="color" value="#10b981" />
+                </div>
+                <div class="color-pick-card">
+                  <span>Text</span>
+                  <input id="lfColorText" type="color" value="#0f172a" />
+                </div>
+              </div>
+
+              <div class="f-group">
+                <label for="lfFont">Brand Typography</label>
+                <select id="lfFont" class="f-select">
+                  <option value="'Montserrat', sans-serif">Montserrat (Geometric Sans)</option>
+                  <option value="'Roboto', sans-serif">Roboto (Clean UI Sans)</option>
+                  <option value="'Playfair Display', serif">Playfair Display (Editorial Serif)</option>
+                  <option value="'JetBrains Mono', monospace">JetBrains Mono (Developer / Code)</option>
+                  <option value="'Cairo', sans-serif">Cairo (Modern Multilingual)</option>
+                </select>
+              </div>
+
+              <div class="f-group">
+                <label>Quick Requirement Chips</label>
+                <div class="quick-chips-row">
+                  <button type="button" class="quick-chip" data-chip="Bold strokes for small app icon legibility">App Icon Ready</button>
+                  <button type="button" class="quick-chip" data-chip="Clean geometric balance with generous spacing">Balanced Spacing</button>
+                  <button type="button" class="quick-chip" data-chip="High contrast for dark and light surfaces">High Contrast</button>
+                </div>
+              </div>
+
+              <div class="f-group">
+                <label for="lfNotes">Custom Requirements & Notes</label>
+                <textarea id="lfNotes" class="f-textarea" placeholder="Add specific design rules, proportions, or notes..."></textarea>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Multi-Mode Live Preview + Icon Variant + Two-Way SVG -->
+          <div class="logo-form-preview">
+            <div style="width:100%;display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;">
+              <span style="font-size:11px;font-weight:800;color:#a5b4fc;">Live Multi-Mode Preview</span>
+              <div class="preview-mode-bar">
+                <button type="button" class="pm-btn active" data-pm="light">Light</button>
+                <button type="button" class="pm-btn" data-pm="dark">Dark</button>
+                <button type="button" class="pm-btn" data-pm="trans">Transparent</button>
+              </div>
+            </div>
+
+            <div class="multi-preview-stage">
+              <div id="mainLogoPreviewStage" class="main-logo-stage"></div>
+              <div class="side-variants-col">
+                <div class="mini-variant-box" title="Icon-Only Mark">
+                  <div id="iconOnlyPreviewBox"></div>
+                  <span>ICON MARK</span>
+                </div>
+                <div class="mini-variant-box" title="Small Favicon / App Badge">
+                  <div id="smallFaviconPreviewBox"></div>
+                  <span>32px / APP</span>
+                </div>
+              </div>
+            </div>
+
+            <div id="contrastCheckBadge" class="contrast-badge">
+              <span><i class="fa-solid fa-circle-check"></i> Contrast & Legibility: Checked</span>
+              <span id="contrastRatioText">Good</span>
+            </div>
+
+            <div style="width:100%;">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+                <span style="font-size:10px;color:#94a3b8;font-weight:700;">Live SVG Code (Two-Way Sync with Code Studio)</span>
+                <button type="button" id="syncSvgEditsBtn" class="tiny-btn" style="background:#1e293b;color:#a7f3d0;border-color:#10b981;"><i class="fa-solid fa-arrows-rotate"></i> Apply SVG Edits</button>
+              </div>
+              <textarea id="formGeneratedSvgCode" class="generated-svg-code-mini" spellcheck="false"></textarea>
+            </div>
+          </div>
+        </form>
+
+        <div class="studio-modal-foot">
+          <span style="font-size:11px;color:#94a3b8;">Insert full logo, insert icon mark only, or open in Code Studio for fine vector editing</span>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button type="button" id="sendFormToCodeStudioBtn" class="code-trigger-btn"><i class="fa-solid fa-code"></i><span>Edit in Code Studio</span></button>
+            <button type="button" id="applyIconMarkToCanvasBtn"><i class="fa-solid fa-shapes"></i><span>Add Icon Mark</span></button>
+            <button type="button" id="applyFormLogoToCanvasBtn" class="accent-pub"><i class="fa-solid fa-check"></i><span>Add Logo to Canvas</span></button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Code Studio Modal -->
+    <div id="codeModalBackdrop" class="modal-backdrop">
+      <div class="studio-modal-box">
+        <div class="studio-modal-head">
+          <div class="studio-modal-title">
+            <i class="fa-solid fa-terminal"></i>
+            <span>Nigarva Code Studio (Write & Edit Raw SVG Logos)</span>
+          </div>
+          <div class="code-presets-row">
+            <button type="button" class="code-tpl-btn" data-tpl="nlogo">Template: N Logo</button>
+            <button type="button" class="code-tpl-btn" data-tpl="badge">Template: Tech Badge</button>
+            <button type="button" class="code-tpl-btn" data-tpl="wave">Template: Abstract Wave</button>
+            <button type="button" id="closeCodeStudioBtn" title="Close"><i class="fa-solid fa-xmark"></i></button>
+          </div>
+        </div>
+
+        <div class="code-body-grid">
+          <textarea id="svgCodeInput" class="code-editor-area" spellcheck="false" placeholder="Write valid <svg>...</svg> code here..."></textarea>
+          <div class="code-preview-pane">
+            <div id="codeLivePreview" class="code-preview-box"></div>
+            <div id="codeStatusMsg" class="code-status-msg">Live SVG Preview — Ready</div>
+          </div>
+        </div>
+
+        <div class="studio-modal-foot">
+          <span style="font-size:11px;color:#94a3b8;">Supports vector paths, gradients, polygons, and text inside &lt;svg&gt;</span>
+          <div style="display:flex;gap:6px;">
+            <button type="button" id="downloadRawSvgBtn"><i class="fa-solid fa-file-code"></i><span>Download .SVG</span></button>
+            <button type="button" id="insertCodeToCanvasBtn" class="accent-pub"><i class="fa-solid fa-plus"></i><span>Add to Canvas</span></button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Publish & Deployment Hub Modal -->
+    <div id="publishModal" class="modal-backdrop">
+      <div class="studio-modal-box">
+        <div class="studio-modal-head">
+          <div class="studio-modal-title orange">
+            <i class="fa-solid fa-rocket"></i>
+            <span>Publish & Export Hub — Assets, Embed Code & Hosting</span>
+          </div>
+          <button type="button" id="closePublishModalBtn" title="Close"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+
+        <div class="publish-grid">
+          <div class="pub-card">
+            <h4><i class="fa-solid fa-image"></i> 1. Raster Image Exports</h4>
+            <p>Export your logo or design with a transparent background, high-resolution 2x scale, or standard JPG.</p>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <button type="button" id="pubDownloadTransPng" class="accent-pub"><i class="fa-solid fa-chess-board"></i><span>Transparent PNG</span></button>
+              <button type="button" id="pubDownload2xPng"><i class="fa-solid fa-magnifying-glass-plus"></i><span>High-Res 2x PNG</span></button>
+              <button type="button" id="pubDownloadJpg"><i class="fa-regular fa-file-image"></i><span>JPG</span></button>
+            </div>
+          </div>
+
+          <div class="pub-card">
+            <h4><i class="fa-solid fa-file-code"></i> 2. Vector, Project & Web Bundle</h4>
+            <p>Download raw SVG vector code, editable JSON project file, or a standalone HTML showcase page.</p>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <button type="button" id="pubDownloadSvg" class="code-trigger-btn"><i class="fa-solid fa-code"></i><span>Download .SVG</span></button>
+              <button type="button" id="pubDownloadJson"><i class="fa-solid fa-floppy-disk"></i><span>Save .JSON</span></button>
+              <button type="button" id="pubDownloadStandaloneHtml" class="form-trigger-btn"><i class="fa-brands fa-html5"></i><span>Standalone HTML</span></button>
+            </div>
+          </div>
+
+          <div class="pub-card">
+            <h4><i class="fa-solid fa-code"></i> 3. Website Embed Snippet</h4>
+            <p>Copy this HTML/SVG snippet to embed your logo directly into any webpage or app.</p>
+            <textarea id="publishEmbedSnippet" class="pub-snippet" readonly></textarea>
+            <button type="button" id="copyEmbedBtn" class="tiny-btn" style="background:#1e293b;color:#f8fafc;border-color:#475569;align-self:flex-start;"><i class="fa-regular fa-copy"></i><span>Copy Embed Code</span></button>
+          </div>
+
+          <div class="pub-card">
+            <h4><i class="fa-solid fa-globe"></i> 4. Quick Hosting Guide</h4>
+            <p>Deploy your studio or logo showcase quickly:</p>
+            <ul style="font-size:11px;color:#cbd5e1;padding-left:16px;line-height:1.6;">
+              <li><b>StackBlitz:</b> Place this code inside <code>index.html</code> for instant live preview and sharing.</li>
+              <li><b>Vercel / Netlify:</b> Drag and drop your project folder to get a public deployment URL.</li>
+              <li><b>GitHub Pages:</b> Commit your HTML file to a repository and enable Pages.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="studio-modal-foot">
+          <span id="publishSummaryInfo" style="font-size:11px;color:#94a3b8;">Ready to publish</span>
+          <button type="button" id="donePublishBtn" class="accent-pub"><i class="fa-solid fa-check"></i><span>Done</span></button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Quick Panel Bar -->
+    <div class="mobile-dock-bar">
+      <button id="mobToggleTools" type="button"><i class="fa-solid fa-sliders"></i><span>Style</span></button>
+      <button id="mobTogglePage" type="button"><i class="fa-regular fa-file"></i><span>Page</span></button>
+      <button id="mobFormBtn" type="button" class="form-trigger-btn"><i class="fa-solid fa-wand-magic-sparkles"></i><span>Form</span></button>
+      <button id="mobCodeBtn" type="button" class="code-trigger-btn"><i class="fa-solid fa-code"></i><span>Code</span></button>
+      <button id="mobPubBtn" type="button" class="publish-trigger-btn"><i class="fa-solid fa-rocket"></i><span>Publish</span></button>
+    </div>
+
+    <!-- Main 3-Column Body -->
+    <div class="main-area">
+
+      <!-- Left Dock -->
+      <aside id="leftDock" class="left-dock mob-hide">
+        <div class="dock-block">
+          <div class="dock-title"><span>Fill, Stroke & Style</span></div>
+
+          <div class="p-row">
+            <div class="p-head">
+              <span>Fill Color</span>
+              <button id="eyedropBtn" class="tiny-btn" type="button" title="Pick color from canvas"><i class="fa-solid fa-eye-dropper"></i> Pick</button>
+            </div>
+            <div class="swatches">
+              <button class="sw-btn active" data-color="#0f172a" style="background:#0f172a" type="button"></button>
+              <button class="sw-btn" data-color="#dc2626" style="background:#dc2626" type="button"></button>
+              <button class="sw-btn" data-color="#ea580c" style="background:#ea580c" type="button"></button>
+              <button class="sw-btn" data-color="#eab308" style="background:#eab308" type="button"></button>
+              <button class="sw-btn" data-color="#16a34a" style="background:#16a34a" type="button"></button>
+              <button class="sw-btn" data-color="#2563eb" style="background:#2563eb" type="button"></button>
+              <button class="sw-btn" data-color="#9333ea" style="background:#9333ea" type="button"></button>
+              <button class="sw-btn" data-color="#ffffff" style="background:#ffffff" type="button"></button>
+              <input id="fillColor" type="color" value="#0f172a" />
+            </div>
+          </div>
+
+          <div class="p-row">
+            <div class="p-head"><span>Stroke Color</span><span id="strokeVal">2px</span></div>
+            <div class="swatches">
+              <input id="strokeColor" type="color" value="#2563eb" />
+              <input id="strokeWidth" type="range" min="0" max="24" value="2" />
+            </div>
+          </div>
+
+          <div class="p-row">
+            <div class="p-head"><span>Brush / Eraser Size</span><span id="brushVal">8px</span></div>
+            <input id="brushSize" type="range" min="1" max="80" value="8" />
+          </div>
+
+          <div class="p-row">
+            <div class="p-head"><span>Opacity</span><span id="opacityVal">100%</span></div>
+            <input id="opacityRange" type="range" min="5" max="100" value="100" />
+          </div>
+        </div>
+
+        <div class="dock-block">
+          <div class="dock-title"><span>Typography</span></div>
+          <select id="fontFamily">
+            <optgroup label="Modern & Clean Sans">
+              <option value="'Segoe UI', Arial, sans-serif">Segoe UI</option>
+              <option value="'Roboto', sans-serif">Roboto</option>
+              <option value="'Montserrat', sans-serif">Montserrat</option>
+            </optgroup>
+            <optgroup label="Display & Editorial">
+              <option value="'Playfair Display', serif">Playfair Display</option>
+              <option value="'Cormorant Garamond', serif">Cormorant Garamond</option>
+              <option value="'Lobster', cursive">Lobster</option>
+              <option value="'Pacifico', cursive">Pacifico</option>
+              <option value="'JetBrains Mono', monospace">JetBrains Mono</option>
+            </optgroup>
+            <optgroup label="Multilingual & Script Fonts">
+              <option value="'Cairo', sans-serif">Cairo</option>
+              <option value="'Tajawal', sans-serif">Tajawal</option>
+              <option value="'Alexandria', sans-serif">Alexandria</option>
+              <option value="'IBM Plex Sans Arabic', sans-serif">IBM Plex Sans Arabic</option>
+              <option value="'Noto Sans Arabic', sans-serif">Noto Sans Arabic</option>
+              <option value="'Noto Kufi Arabic', sans-serif">Noto Kufi Arabic</option>
+              <option value="'Noto Naskh Arabic', serif">Noto Naskh Arabic</option>
+              <option value="'Amiri', serif">Amiri</option>
+              <option value="'Aref Ruqaa', serif">Aref Ruqaa</option>
+              <option value="'Marhey', cursive">Marhey</option>
+              <option value="'Rakkas', cursive">Rakkas</option>
+              <option value="'Reem Kufi', sans-serif">Reem Kufi</option>
+              <option value="'Lateef', serif">Lateef</option>
+              <option value="'Rubik', sans-serif">Rubik</option>
+            </optgroup>
+          </select>
+
+          <div class="grid-2">
+            <label>Size <input id="fontSize" type="number" min="8" max="260" value="44" /></label>
+            <div class="strip-btns">
+              <button id="boldBtn" type="button" title="Bold"><i class="fa-solid fa-bold"></i></button>
+              <button id="italicBtn" type="button" title="Italic"><i class="fa-solid fa-italic"></i></button>
+              <button id="underlineBtn" type="button" title="Underline"><i class="fa-solid fa-underline"></i></button>
+            </div>
+          </div>
+
+          <div class="strip-btns">
+            <button class="al-btn active" data-align="left" type="button"><i class="fa-solid fa-align-left"></i></button>
+            <button class="al-btn" data-align="center" type="button"><i class="fa-solid fa-align-center"></i></button>
+            <button class="al-btn" data-align="right" type="button"><i class="fa-solid fa-align-right"></i></button>
+          </div>
+        </div>
+
+        <div class="dock-block">
+          <div class="dock-title"><span>Filters & FX</span></div>
+          <div class="p-row">
+            <div class="p-head"><span>Blur</span><span id="blurVal">0px</span></div>
+            <input id="blurRange" type="range" min="0" max="30" value="0" />
+          </div>
+          <div class="p-row">
+            <div class="p-head"><span>Brightness</span><span id="brightVal">100%</span></div>
+            <input id="brightRange" type="range" min="20" max="200" value="100" />
+          </div>
+          <div class="p-row">
+            <div class="p-head"><span>Contrast</span><span id="contrastVal">100%</span></div>
+            <input id="contrastRange" type="range" min="20" max="200" value="100" />
+          </div>
+          <div class="p-row">
+            <div class="p-head"><span>Saturation</span><span id="satVal">100%</span></div>
+            <input id="satRange" type="range" min="0" max="250" value="100" />
+          </div>
+        </div>
+      </aside>
+
+      <!-- Center Canvas Stage -->
+      <main id="canvasStage" class="canvas-stage">
+        <div id="pageFrame" class="page-frame">
+          <canvas id="mainCanvas" width="1000" height="700"></canvas>
+          <textarea id="textPop" class="text-pop" rows="3"></textarea>
+        </div>
+      </main>
+
+      <!-- Right Dock -->
+      <aside id="rightDock" class="right-dock mob-hide">
+        <div class="dock-block">
+          <div class="dock-title"><span>Page & Position</span></div>
+
+          <select id="pagePreset">
+            <option value="1000x700">Logo / Banner Canvas (1000x700)</option>
+            <option value="1024x1024">Square Logo / App Icon (1024x1024)</option>
+            <option value="800x600">Standard Artboard (800x600)</option>
+            <option value="794x1123">A4 Portrait (794x1123)</option>
+            <option value="1123x794">A4 Landscape (1123x794)</option>
+            <option value="1200x628">Social Cover (1200x628)</option>
+          </select>
+
+          <div class="dims-panel">
+            <div class="grid-2">
+              <label>W <input id="pageW" type="number" min="200" max="4000" value="1000" /></label>
+              <label>H <input id="pageH" type="number" min="200" max="4000" value="700" /></label>
+            </div>
+            <div class="grid-2">
+              <label>X <input id="posX" type="number" value="0" /></label>
+              <label>Y <input id="posY" type="number" value="0" /></label>
+            </div>
+            <div class="grid-2">
+              <label>Scale % <input id="scalePct" type="number" min="10" max="400" value="100" /></label>
+              <label>Angle <input id="angleDeg" type="number" min="-360" max="360" value="0" /></label>
+            </div>
+            <div class="grid-2">
+              <label>Blend
+                <select id="blendMode" class="blend-dd">
+                  <option value="source-over">Normal</option>
+                  <option value="multiply">Multiply</option>
+                  <option value="screen">Screen</option>
+                  <option value="overlay">Overlay</option>
+                  <option value="darken">Darken</option>
+                  <option value="lighten">Lighten</option>
+                </select>
+              </label>
+              <button id="centerItemBtn" type="button"><i class="fa-solid fa-crosshairs"></i> Center</button>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <button id="flipHBtn" type="button"><i class="fa-solid fa-arrows-left-right"></i> Flip H</button>
+            <button id="flipVBtn" type="button"><i class="fa-solid fa-arrows-up-down"></i> Flip V</button>
+          </div>
+          <div class="grid-2">
+            <button id="dupBtn" type="button"><i class="fa-regular fa-copy"></i> Duplicate</button>
+            <button id="delBtn" type="button"><i class="fa-solid fa-trash"></i> Delete</button>
+          </div>
+        </div>
+
+        <div class="dock-block">
+          <div class="dock-title"><span>Canvas Background</span></div>
+          <div class="swatches">
+            <button id="bgTransBtn" class="tiny-btn active" type="button">Transparent</button>
+            <button class="sw-btn" data-bg="#ffffff" style="background:#ffffff" type="button"></button>
+            <button class="sw-btn" data-bg="#0f172a" style="background:#0f172a" type="button"></button>
+            <button class="sw-btn" data-bg="#fef3c7" style="background:#fef3c7" type="button"></button>
+            <button class="sw-btn" data-bg="#dbeafe" style="background:#dbeafe" type="button"></button>
+            <input id="bgColorPicker" type="color" value="#ffffff" />
+          </div>
+        </div>
+
+        <div class="dock-block">
+          <div class="dock-title">
+            <span>Layers</span>
+            <button id="clearStrokesBtn" class="tiny-btn" type="button">Clear Ink</button>
+          </div>
+          <div id="layersList" class="layers-list"></div>
+        </div>
+      </aside>
+
+    </div>
+  </div>
+
+  <div id="statusPill" class="status-pill">Nigarva Ready — Drag corners to resize, top green dot to rotate</div>
+
+  <script>
+    (function () {
+      const canvas = document.getElementById('mainCanvas');
+      const ctx = canvas.getContext('2d');
+      const pageFrame = document.getElementById('pageFrame');
+      const canvasStage = document.getElementById('canvasStage');
+      const textPop = document.getElementById('textPop');
+      const statusPill = document.getElementById('statusPill');
+
+      const AUTO_SAVE_KEY = 'nigarva_studio_autosave_v4';
+      let autoSaveEnabled = true;
+
+      let state = {
+        width: 1000,
+        height: 700,
+        bgColor: 'transparent',
+        zoom: 0.65,
+        mode: 'select',
+        showGrid: false,
+        showCenterGuides: false,
+        showSafeZone: true,
+        snapToCenter: false,
+        fillColor: '#0f172a',
+        strokeColor: '#2563eb',
+        strokeWidth: 2,
+        brushSize: 8,
+        opacity: 1,
+        fontFamily: "'Segoe UI', Arial, sans-serif",
+        fontSize: 44,
+        bold: false,
+        italic: false,
+        underline: false,
+        align: 'left',
+        textDir: 'ltr',
+        blur: 0,
+        brightness: 100,
+        contrast: 100,
+        saturate: 100,
+        layers: [],
+        selectedId: null
+      };
+
+      let history = [];
+      let redoStack = [];
+      let isDrawing = false;
+      let currentStroke = null;
+      let dragLayer = null;
+      let dragOffsetX = 0;
+      let dragOffsetY = 0;
+      let editingTextLayer = null;
+      let activeShapeCat = 'all';
+      let shapeSearchTerm = '';
+
+      // Resize & Rotate Handle States
+      let activeHandle = null; // 'nw' | 'ne' | 'sw' | 'se' | 'rot' | null
+      let transformLayer = null;
+      let startBox = null;
+      let startPointer = null;
+
+      function setStatus(msg) {
+        statusPill.textContent = msg;
+      }
+
+      // 72 Shapes Library (Categorized)
+      const SHAPE_DEFS = [
+        { name: 'Rectangle', cat: 'geo', svg: '<rect x="6" y="10" width="28" height="20" rx="2"/>' },
+        { name: 'Rounded Rect', cat: 'geo', svg: '<rect x="6" y="10" width="28" height="20" rx="7"/>' },
+        { name: 'Circle', cat: 'geo', svg: '<circle cx="20" cy="20" r="13"/>' },
+        { name: 'Ellipse', cat: 'geo', svg: '<ellipse cx="20" cy="20" rx="15" ry="10"/>' },
+        { name: 'Triangle', cat: 'geo', svg: '<polygon points="20,6 35,32 5,32"/>' },
+        { name: 'Right Triangle', cat: 'geo', svg: '<polygon points="7,7 34,32 7,32"/>' },
+        { name: 'Diamond', cat: 'geo', svg: '<polygon points="20,5 35,20 20,35 5,20"/>' },
+        { name: 'Pentagon', cat: 'geo', svg: '<polygon points="20,5 35,16 29,34 11,34 5,16"/>' },
+        { name: 'Hexagon', cat: 'geo', svg: '<polygon points="20,5 33,12 33,28 20,35 7,28 7,12"/>' },
+        { name: 'Octagon', cat: 'geo', svg: '<polygon points="13,6 27,6 34,13 34,27 27,34 13,34 6,27 6,13"/>' },
+        { name: 'Parallelogram', cat: 'geo', svg: '<polygon points="11,10 35,10 29,30 5,30"/>' },
+        { name: 'Trapezoid', cat: 'geo', svg: '<polygon points="11,10 29,10 35,30 5,30"/>' },
+        { name: 'Cross Plus', cat: 'geo', svg: '<path d="M15,6 H25 V15 H34 V25 H25 V34 H15 V25 H6 V15 H15 Z"/>' },
+        { name: 'Ring Donut', cat: 'geo', svg: '<path fill-rule="evenodd" d="M20,6 A14,14 0 1,0 20,34 A14,14 0 1,0 20,6 Z M20,13 A7,7 0 1,1 20,27 A7,7 0 1,1 20,13 Z"/>' },
+        { name: 'Frame Border', cat: 'geo', svg: '<path fill-rule="evenodd" d="M6,6 H34 V34 H6 Z M12,12 V28 H28 V12 Z"/>' },
+        { name: 'Pill Capsule', cat: 'geo', svg: '<rect x="5" y="13" width="30" height="14" rx="7"/>' },
+        { name: 'Kite', cat: 'geo', svg: '<polygon points="20,4 32,17 20,36 8,17"/>' },
+        { name: 'Heptagon', cat: 'geo', svg: '<polygon points="20,5 32,11 35,24 27,34 13,34 5,24 8,11"/>' },
+        { name: 'Decagon', cat: 'geo', svg: '<polygon points="20,4 29,7 35,15 35,25 29,33 20,36 11,33 5,25 5,15 11,7"/>' },
+        { name: 'Quarter Pie', cat: 'geo', svg: '<path d="M20,20 L20,6 A14,14 0 0,1 34,20 Z"/>' },
+        { name: 'Half Circle Top', cat: 'geo', svg: '<path d="M6,24 A14,14 0 0,1 34,24 Z"/>' },
+        { name: 'Half Circle Bottom', cat: 'geo', svg: '<path d="M6,16 A14,14 0 0,0 34,16 Z"/>' },
+        { name: 'L-Corner', cat: 'geo', svg: '<path d="M8,6 H18 V24 H34 V34 H8 Z"/>' },
+        { name: 'Slanted Bar', cat: 'geo', svg: '<polygon points="10,7 32,7 30,33 8,33"/>' },
+
+        { name: 'Star 5', cat: 'badge', svg: '<polygon points="20,5 24.5,14.5 35,15.8 27.3,23 29.4,33.5 20,28.3 10.6,33.5 12.7,23 5,15.8 15.5,14.5"/>' },
+        { name: 'Star 4 Sparkle', cat: 'badge', svg: '<polygon points="20,4 24,16 36,20 24,24 20,36 16,24 4,20 16,16"/>' },
+        { name: 'Star 6 Hex', cat: 'badge', svg: '<polygon points="20,4 24,11 32,9 29,17 36,21 29,25 32,33 24,31 20,38 16,31 8,33 11,25 4,21 11,17 8,9 16,11"/>' },
+        { name: 'Star 8 Burst', cat: 'badge', svg: '<polygon points="20,4 23,13 31,9 27,17 36,20 27,23 31,31 23,27 20,36 17,27 9,31 13,23 4,20 13,17 9,9 17,13"/>' },
+        { name: 'Seal Badge', cat: 'badge', svg: '<circle cx="20" cy="20" r="13" stroke-dasharray="3 2"/>' },
+        { name: 'Shield', cat: 'badge', svg: '<path d="M20,5 L32,10 V20 C32,27.5 26.8,32.5 20,35 C13.2,32.5 8,27.5 8,20 V10 Z"/>' },
+        { name: 'Ribbon Tag', cat: 'badge', svg: '<polygon points="6,10 28,10 35,20 28,30 6,30 12,20"/>' },
+        { name: 'Bookmark Flag', cat: 'badge', svg: '<polygon points="9,6 31,6 31,34 20,26 9,34"/>' },
+        { name: 'Speech Bubble', cat: 'badge', svg: '<path d="M7,8 H33 V25 H18 L10,33 V25 H7 Z"/>' },
+        { name: 'Round Bubble', cat: 'badge', svg: '<path d="M20,6 A13,11 0 1,1 11,27 L6,33 L9,24 A13,11 0 0,1 20,6 Z"/>' },
+        { name: 'Crown', cat: 'badge', svg: '<polygon points="5,28 8,11 16,20 20,9 24,20 32,11 35,28"/>' },
+        { name: 'Award Medallion', cat: 'badge', svg: '<circle cx="20" cy="16" r="10"/><polygon points="15,24 12,35 20,31 28,35 25,24"/>' },
+        { name: 'Gem Diamond', cat: 'badge', svg: '<polygon points="11,9 29,9 35,16 20,34 5,16"/>' },
+        { name: 'Pin Marker', cat: 'badge', svg: '<path d="M20,5 A10,10 0 0,0 10,15 C10,23 20,35 20,35 C20,35 30,23 30,15 A10,10 0 0,0 20,5 Z M20,18 A3,3 0 1,1 20,12 A3,3 0 1,1 20,18 Z"/>' },
+        { name: 'Burst Explosion', cat: 'badge', svg: '<polygon points="20,4 23,12 31,7 28,16 36,18 29,23 34,31 25,28 23,36 18,29 10,34 13,25 5,23 12,18 7,10 16,13"/>' },
+        { name: 'Rounded Shield', cat: 'badge', svg: '<path d="M20,5 Q31,9 31,12 V21 Q31,29 20,35 Q9,29 9,21 V12 Q9,9 20,5 Z"/>' },
+        { name: 'Ticket Stub', cat: 'badge', svg: '<path d="M6,11 H34 V17 A3,3 0 0,0 34,23 V29 H6 V23 A3,3 0 0,0 6,17 Z"/>' },
+        { name: 'Heart', cat: 'badge', svg: '<path d="M20,33 C20,33 6,23.5 6,14 C6,9.5 9.5,6.5 13.5,6.5 C16.5,6.5 18.8,8.2 20,10.5 C21.2,8.2 23.5,6.5 26.5,6.5 C30.5,6.5 34,9.5 34,14 C34,23.5 20,33 20,33 Z"/>' },
+
+        { name: 'Arrow Right', cat: 'arrow', svg: '<polygon points="6,15 23,15 23,9 35,20 23,31 23,25 6,25"/>' },
+        { name: 'Arrow Left', cat: 'arrow', svg: '<polygon points="34,15 17,15 17,9 5,20 17,31 17,25 34,25"/>' },
+        { name: 'Arrow Up', cat: 'arrow', svg: '<polygon points="15,34 15,17 9,17 20,5 31,17 25,17 25,34"/>' },
+        { name: 'Arrow Down', cat: 'arrow', svg: '<polygon points="15,6 15,23 9,23 20,35 31,23 25,23 25,6"/>' },
+        { name: 'Double Arrow H', cat: 'arrow', svg: '<polygon points="4,20 12,12 12,17 28,17 28,12 36,20 28,28 28,23 12,23 12,28"/>' },
+        { name: 'Double Arrow V', cat: 'arrow', svg: '<polygon points="20,4 12,12 17,12 17,28 12,28 20,36 28,28 23,28 23,12 28,12"/>' },
+        { name: 'Chevron Right', cat: 'arrow', svg: '<polygon points="10,7 18,7 29,20 18,33 10,33 21,20"/>' },
+        { name: 'Chevron Left', cat: 'arrow', svg: '<polygon points="30,7 22,7 11,20 22,33 30,33 19,20"/>' },
+        { name: 'Notched Arrow R', cat: 'arrow', svg: '<polygon points="6,14 23,14 23,8 35,20 23,32 23,26 6,26 11,20"/>' },
+        { name: 'Diagonal Arrow', cat: 'arrow', svg: '<polygon points="9,26 22,13 17,8 32,8 32,23 27,18 14,31"/>' },
+        { name: 'U-Turn Arrow', cat: 'arrow', svg: '<path d="M10,32 V16 A8,8 0 0,1 26,16 V23 H31 L23,31 L15,23 H20 V16 A2,2 0 0,0 16,16 V32 Z"/>' },
+        { name: 'Pointer Hand', cat: 'arrow', svg: '<path d="M16,7 A3,3 0 0,1 22,7 V18 H29 A3,3 0 0,1 29,24 H27 V31 A3,3 0 0,1 24,34 H15 A5,5 0 0,1 10,29 V21 A3,3 0 0,1 16,21 Z"/>' },
+        { name: 'Play Triangle', cat: 'arrow', svg: '<polygon points="11,8 31,20 11,32"/>' },
+        { name: 'Fast Forward', cat: 'arrow', svg: '<polygon points="6,9 20,20 6,31"/><polygon points="20,9 34,20 20,31"/>' },
+        { name: 'Split Arrows', cat: 'arrow', svg: '<path d="M6,20 H15 L23,11 H28 L20,20 L28,29 H23 L15,20 H6 Z"/>' },
+
+        { name: 'Sun Rays', cat: 'nature', svg: '<circle cx="20" cy="20" r="8"/><path d="M20,4 V9 M20,31 V36 M4,20 H9 M31,20 H36 M8.7,8.7 L12.2,12.2 M27.8,27.8 L31.3,31.3 M31.3,8.7 L27.8,12.2 M12.2,27.8 L8.7,31.3"/>' },
+        { name: 'Crescent Moon', cat: 'nature', svg: '<path d="M26,7 A14,14 0 1,0 32,27 A11,11 0 1,1 26,7 Z"/>' },
+        { name: 'Leaf Petal', cat: 'nature', svg: '<path d="M8,31 C8,15 19,8 32,8 C32,21 25,32 8,31 Z"/>' },
+        { name: 'Drop Teardrop', cat: 'nature', svg: '<path d="M20,5 C20,5 9,17 9,24 A11,11 0 0,0 31,24 C31,17 20,5 20,5 Z"/>' },
+        { name: 'Flame', cat: 'nature', svg: '<path d="M21,4 C21,4 11,13 11,22 A9,9 0 0,0 29,22 C29,15 24,11 24,11 C24,15 21,16 20,14 C19,11 21,4 21,4 Z"/>' },
+        { name: 'Mountain Peak', cat: 'nature', svg: '<polygon points="4,30 15,12 22,22 27,15 36,30"/>' },
+        { name: 'Wave Curve', cat: 'nature', svg: '<path d="M4,22 Q12,10 20,22 T36,22 V28 Q28,16 20,28 T4,28 Z"/>' },
+        { name: 'Cloud', cat: 'nature', svg: '<path d="M11,28 H28 A6,6 0 0,0 28,16 A8,8 0 0,0 13,14 A6,6 0 0,0 11,28 Z"/>' },
+        { name: 'Gear Cog', cat: 'nature', svg: '<circle cx="20" cy="20" r="8"/><path d="M18,5 H22 V9 H18 Z M18,31 H22 V35 H18 Z M5,18 H9 V22 H5 Z M31,18 H35 V22 H31 Z M8.5,8.5 L11.3,11.3 L8.5,14.1 L5.7,11.3 Z M28.7,25.9 L31.5,28.7 L28.7,31.5 L25.9,28.7 Z M31.5,11.3 L28.7,8.5 L25.9,11.3 L28.7,14.1 Z M14.1,28.7 L11.3,25.9 L8.5,28.7 L11.3,31.5 Z"/>' },
+        { name: 'Checkmark Badge', cat: 'nature', svg: '<circle cx="20" cy="20" r="13"/><polyline points="13,20 18,25 28,15" fill="none" stroke-width="3"/>' },
+        { name: 'Eye Lens', cat: 'nature', svg: '<path d="M4,20 Q20,8 36,20 Q20,32 4,20 Z"/><circle cx="20" cy="20" r="4.5"/>' },
+        { name: 'Bolt Lightning', cat: 'nature', svg: '<polygon points="22,4 9,22 19,22 17,36 31,18 21,18"/>' },
+        { name: 'Compass Diamond', cat: 'nature', svg: '<circle cx="20" cy="20" r="13" fill="none"/><polygon points="20,10 23,20 20,30 17,20"/>' },
+        { name: 'Target Bullseye', cat: 'nature', svg: '<circle cx="20" cy="20" r="13" fill="none"/><circle cx="20" cy="20" r="7" fill="none"/><circle cx="20" cy="20" r="2.5"/>' },
+        { name: 'Infinity Loop', cat: 'nature', svg: '<path d="M13,14 C8,14 5,17 5,20 C5,23 8,26 13,26 C18,26 22,14 27,14 C32,14 35,17 35,20 C35,23 32,26 27,26 C22,26 18,14 13,14 Z" fill="none" stroke-width="2.6"/>' }
+      ];
+
+      function buildShapeSvgString(def, fill, stroke, strokeWidth) {
+        return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" width="240" height="240" fill="${fill}" stroke="${stroke}" stroke-width="${Math.max(1, strokeWidth * 0.45)}" stroke-linejoin="round" stroke-linecap="round">${def.svg}</svg>`;
+      }
+
+      const shapes36Grid = document.getElementById('shapes36Grid');
+      const shapeSearchInput = document.getElementById('shapeSearchInput');
+
+      function renderShapesPalette() {
+        shapes36Grid.innerHTML = '';
+        const q = (shapeSearchTerm || '').trim().toLowerCase();
+        const filtered = SHAPE_DEFS.filter(def => {
+          const catOk = activeShapeCat === 'all' || def.cat === activeShapeCat;
+          const searchOk = !q || def.name.toLowerCase().includes(q) || def.cat.toLowerCase().includes(q);
+          return catOk && searchOk;
+        });
+
+        filtered.forEach((def) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'shape-tile';
+          btn.title = `${def.name} (${def.cat})`;
+          btn.innerHTML = `<svg viewBox="0 0 40 40">${def.svg}</svg>`;
+          btn.addEventListener('click', () => {
+            closeAllMenus();
+            addSvgMarkupLayer(def.name, buildShapeSvgString(def, state.fillColor, state.strokeColor, state.strokeWidth), 220, 220);
+            setStatus(`Added shape: ${def.name}`);
+          });
+          shapes36Grid.appendChild(btn);
+        });
+      }
+
+      document.querySelectorAll('.shape-cat-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.shape-cat-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          activeShapeCat = btn.dataset.cat;
+          renderShapesPalette();
+        });
+      });
+
+      shapeSearchInput.addEventListener('input', (e) => {
+        shapeSearchTerm = e.target.value;
+        renderShapesPalette();
+      });
+
+      renderShapesPalette();
+
+      // Popover Menus
+      function closeAllMenus() {
+        document.querySelectorAll('.pop-menu').forEach(m => m.classList.remove('open'));
+      }
+
+      document.querySelectorAll('.menu-trigger').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const targetId = btn.dataset.menu;
+          const menu = document.getElementById(targetId);
+          const wasOpen = menu.classList.contains('open');
+          closeAllMenus();
+          if (!wasOpen) menu.classList.add('open');
+        });
+      });
+
+      document.addEventListener('click', (e) => {
+        if (!e.target.closest('.pop-wrap')) closeAllMenus();
+      });
+
+      // Layer & History Helpers
+      function uid() {
+        return 'l_' + Math.random().toString(36).slice(2, 9);
+      }
+
+      function getSelected() {
+        return state.layers.find(l => l.id === state.selectedId) || null;
+      }
+
+      function pushHistory() {
+        history.push(JSON.stringify({
+          width: state.width,
+          height: state.height,
+          bgColor: state.bgColor,
+          layers: state.layers,
+          selectedId: state.selectedId
+        }));
+        if (history.length > 40) history.shift();
+        redoStack = [];
+        persistAutoSave();
+      }
+
+      function persistAutoSave() {
+        if (!autoSaveEnabled) return;
+        try {
+          localStorage.setItem(AUTO_SAVE_KEY, JSON.stringify({
+            docName: document.getElementById('docName').value,
+            width: state.width,
+            height: state.height,
+            bgColor: state.bgColor,
+            layers: state.layers,
+            selectedId: state.selectedId
+          }));
+        } catch (err) {}
+      }
+
+      function restoreFromSnapshot(raw) {
+        const snap = JSON.parse(raw);
+        state.width = snap.width || 1000;
+        state.height = snap.height || 700;
+        state.bgColor = snap.bgColor || 'transparent';
+        state.selectedId = snap.selectedId || null;
+        state.layers = (snap.layers || []).map(l => {
+          const copy = Object.assign({ locked: false }, l);
+          if (copy.type === 'image' && copy.src) {
+            const img = new Image();
+            img.onload = () => renderAll();
+            img.src = copy.src;
+            copy._img = img;
+          }
+          return copy;
+        });
+        applyCanvasSize();
+        syncInspector();
+        renderLayersList();
+        renderAll();
+      }
+
+      function applyCanvasSize() {
+        canvas.width = state.width;
+        canvas.height = state.height;
+        pageFrame.style.width = state.width + 'px';
+        pageFrame.style.height = state.height + 'px';
+        document.getElementById('pageW').value = state.width;
+        document.getElementById('pageH').value = state.height;
+        applyCanvasBgStyle();
+        applyZoom();
+      }
+
+      function applyCanvasBgStyle() {
+        if (state.bgColor === 'transparent') {
+          pageFrame.style.backgroundColor = '#ffffff';
+          pageFrame.style.backgroundImage =
+            'linear-gradient(45deg, #e4e4e7 25%, transparent 25%), ' +
+            'linear-gradient(-45deg, #e4e4e7 25%, transparent 25%), ' +
+            'linear-gradient(45deg, transparent 75%, #e4e4e7 75%), ' +
+            'linear-gradient(-45deg, transparent 75%, #e4e4e7 75%)';
+          pageFrame.style.backgroundSize = '20px 20px';
+          pageFrame.style.backgroundPosition = '0 0, 0 10px, 10px -10px, -10px 0px';
+        } else {
+          pageFrame.style.backgroundImage = 'none';
+          pageFrame.style.backgroundColor = state.bgColor;
+        }
+      }
+
+      function applyZoom() {
+        state.zoom = Math.max(0.2, Math.min(2.5, state.zoom));
+        pageFrame.style.transform = `scale(${state.zoom})`;
+        pageFrame.style.marginRight = ((state.width * state.zoom) - state.width) + 'px';
+        pageFrame.style.marginBottom = ((state.height * state.zoom) - state.height) + 'px';
+        document.getElementById('zoomLabel').textContent = Math.round(state.zoom * 100) + '%';
+      }
+
+      function fitCanvasToView() {
+        const availW = Math.max(260, canvasStage.clientWidth - 48);
+        const availH = Math.max(240, canvasStage.clientHeight - 48);
+        const fit = Math.min(availW / state.width, availH / state.height, 1);
+        state.zoom = Number(Math.max(0.25, fit).toFixed(2));
+        applyZoom();
+      }
+
+      function addSvgMarkupLayer(name, svgMarkup, w = 240, h = 240) {
+        const cleanSvg = svgMarkup.trim();
+        const dataUrl = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(cleanSvg);
+        const img = new Image();
+        const layer = {
+          id: uid(),
+          name: name,
+          type: 'image',
+          src: dataUrl,
+          svgCode: cleanSvg,
+          _img: img,
+          x: Math.round(state.width / 2 - w / 2),
+          y: Math.round(state.height / 2 - h / 2),
+          w: w,
+          h: h,
+          scaleX: 1,
+          scaleY: 1,
+          rotation: 0,
+          opacity: state.opacity,
+          blendMode: 'source-over',
+          shadow: false,
+          outline: false,
+          strokeColor: state.strokeColor,
+          strokeWidth: state.strokeWidth,
+          blur: 0,
+          brightness: 100,
+          contrast: 100,
+          saturate: 100,
+          visible: true,
+          locked: false
+        };
+        img.onload = () => {
+          renderAll();
+          persistAutoSave();
+        };
+        img.src = dataUrl;
+        state.layers.push(layer);
+        state.selectedId = layer.id;
+        pushHistory();
+        syncInspector();
+        renderLayersList();
+        renderAll();
+      }
+
+      function addTextLayer(initialText = 'Nigarva Studio') {
+        const layer = {
+          id: uid(),
+          name: 'Text: ' + initialText.slice(0, 14),
+          type: 'text',
+          text: initialText,
+          x: Math.round(state.width / 2 - 120),
+          y: Math.round(state.height / 2 - 24),
+          w: 280,
+          h: 64,
+          scaleX: 1,
+          scaleY: 1,
+          rotation: 0,
+          fill: state.fillColor,
+          strokeColor: state.strokeColor,
+          strokeWidth: state.strokeWidth,
+          fontFamily: state.fontFamily,
+          fontSize: state.fontSize,
+          bold: state.bold,
+          italic: state.italic,
+          underline: state.underline,
+          align: state.align,
+          textDir: state.textDir,
+          opacity: state.opacity,
+          blendMode: 'source-over',
+          shadow: false,
+          outline: false,
+          blur: 0,
+          brightness: 100,
+          contrast: 100,
+          saturate: 100,
+          visible: true,
+          locked: false
+        };
+        state.layers.push(layer);
+        state.selectedId = layer.id;
+        pushHistory();
+        syncInspector();
+        renderLayersList();
+        renderAll();
+        return layer;
+      }
+
+      function getLayerBounds(l) {
+        const w = (l.w || 120) * Math.abs(l.scaleX || 1);
+        const h = (l.h || 80) * Math.abs(l.scaleY || 1);
+        return { x: l.x, y: l.y, w, h };
+      }
+
+      function hitTestLayer(px, py) {
+        for (let i = state.layers.length - 1; i >= 0; i--) {
+          const l = state.layers[i];
+          if (!l.visible || l.locked || l.type === 'ink') continue;
+          const b = getLayerBounds(l);
+          if (px >= b.x && px <= b.x + b.w && py >= b.y && py <= b.y + b.h) return l;
+        }
+        return null;
+      }
+
+      function hitTestHandle(layer, px, py) {
+        if (!layer || !layer.visible || layer.locked || layer.type === 'ink') return null;
+        const b = getLayerBounds(layer);
+        const rotX = b.x + b.w / 2;
+        const rotY = b.y - 24;
+        if (Math.hypot(px - rotX, py - rotY) <= 11) return 'rot';
+
+        const hitR = 9;
+        if (Math.abs(px - b.x) <= hitR && Math.abs(py - b.y) <= hitR) return 'nw';
+        if (Math.abs(px - (b.x + b.w)) <= hitR && Math.abs(py - b.y) <= hitR) return 'ne';
+        if (Math.abs(px - b.x) <= hitR && Math.abs(py - (b.y + b.h)) <= hitR) return 'sw';
+        if (Math.abs(px - (b.x + b.w)) <= hitR && Math.abs(py - (b.y + b.h)) <= hitR) return 'se';
+        return null;
+      }
+
+      function buildLayerFilter(l) {
+        const parts = [];
+        const br = l.brightness ?? 100;
+        const ct = l.contrast ?? 100;
+        const sa = l.saturate ?? 100;
+        const bl = l.blur ?? 0;
+        if (br !== 100) parts.push(`brightness(${br}%)`);
+        if (ct !== 100) parts.push(`contrast(${ct}%)`);
+        if (sa !== 100) parts.push(`saturate(${sa}%)`);
+        if (bl > 0) parts.push(`blur(${bl}px)`);
+        return parts.length ? parts.join(' ') : 'none';
+      }
+
+      function drawGuides() {
+        if (state.showGrid) {
+          ctx.save();
+          ctx.strokeStyle = 'rgba(59, 130, 246, 0.16)';
+          ctx.lineWidth = 1;
+          const step = 40;
+          for (let x = step; x < state.width; x += step) {
+            ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, state.height); ctx.stroke();
+          }
+          for (let y = step; y < state.height; y += step) {
+            ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(state.width, y); ctx.stroke();
+          }
+          ctx.restore();
+        }
+        if (state.showSafeZone) {
+          ctx.save();
+          const pad = Math.round(Math.min(state.width, state.height) * 0.08);
+          ctx.strokeStyle = 'rgba(16, 185, 129, 0.45)';
+          ctx.setLineDash([4, 4]);
+          ctx.lineWidth = 1;
+          ctx.strokeRect(pad, pad, state.width - pad * 2, state.height - pad * 2);
+          ctx.restore();
+        }
+        if (state.showCenterGuides) {
+          ctx.save();
+          ctx.strokeStyle = 'rgba(239, 68, 68, 0.55)';
+          ctx.setLineDash([6, 4]);
+          ctx.lineWidth = 1;
+          ctx.beginPath(); ctx.moveTo(state.width / 2, 0); ctx.lineTo(state.width / 2, state.height); ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(0, state.height / 2); ctx.lineTo(state.width, state.height / 2); ctx.stroke();
+          ctx.restore();
+        }
+      }
+
+      function renderSceneToContext(targetCtx, includeSelectionAndGuides = true) {
+        targetCtx.clearRect(0, 0, state.width, state.height);
+
+        if (!includeSelectionAndGuides && state.bgColor !== 'transparent') {
+          targetCtx.fillStyle = state.bgColor;
+          targetCtx.fillRect(0, 0, state.width, state.height);
+        }
+
+        for (const l of state.layers) {
+          if (!l.visible) continue;
+          targetCtx.save();
+          targetCtx.globalAlpha = l.opacity ?? 1;
+          targetCtx.globalCompositeOperation = l.blendMode || 'source-over';
+          targetCtx.filter = buildLayerFilter(l);
+
+          if (l.shadow) {
+            targetCtx.shadowColor = 'rgba(0, 0, 0, 0.35)';
+            targetCtx.shadowBlur = 12;
+            targetCtx.shadowOffsetX = 4;
+            targetCtx.shadowOffsetY = 6;
+          }
+
+          if (l.type === 'ink') {
+            if (l.points && l.points.length > 1) {
+              targetCtx.beginPath();
+              targetCtx.lineCap = 'round';
+              targetCtx.lineJoin = 'round';
+              targetCtx.lineWidth = l.size || 8;
+              if (l.tool === 'eraser') {
+                targetCtx.globalCompositeOperation = 'destination-out';
+                targetCtx.strokeStyle = 'rgba(0,0,0,1)';
+              } else {
+                targetCtx.strokeStyle = l.color || '#0f172a';
+              }
+              targetCtx.moveTo(l.points[0].x, l.points[0].y);
+              for (let i = 1; i < l.points.length; i++) targetCtx.lineTo(l.points[i].x, l.points[i].y);
+              targetCtx.stroke();
+            }
+            targetCtx.restore();
+            continue;
+          }
+
+          const b = getLayerBounds(l);
+          const cx = b.x + b.w / 2;
+          const cy = b.y + b.h / 2;
+          targetCtx.translate(cx, cy);
+          targetCtx.rotate(((l.rotation || 0) * Math.PI) / 180);
+          targetCtx.scale(l.scaleX || 1, l.scaleY || 1);
+
+          if (l.type === 'image') {
+            if (l._img && l._img.complete && l._img.naturalWidth > 0) {
+              targetCtx.drawImage(l._img, -l.w / 2, -l.h / 2, l.w, l.h);
+            }
+          } else if (l.type === 'text') {
+            const weight = l.bold ? 'bold ' : '';
+            const style = l.italic ? 'italic ' : '';
+            const fSize = l.fontSize || 44;
+            targetCtx.font = `${style}${weight}${fSize}px ${l.fontFamily || 'sans-serif'}`;
+            targetCtx.textAlign = l.align || 'left';
+            targetCtx.textBaseline = 'top';
+            targetCtx.direction = l.textDir || 'ltr';
+
+            const lines = String(l.text || '').split('\n');
+            const lineH = fSize * 1.25;
+            const startY = -l.h / 2 + 4;
+            let textX = -l.w / 2 + 6;
+            if (l.align === 'center') textX = 0;
+            else if (l.align === 'right') textX = l.w / 2 - 6;
+
+            lines.forEach((line, idx) => {
+              const ly = startY + idx * lineH;
+              if (l.outline) {
+                targetCtx.lineWidth = Math.max(2, l.strokeWidth || 2);
+                targetCtx.strokeStyle = l.strokeColor || '#2563eb';
+                targetCtx.strokeText(line, textX, ly);
+              }
+              targetCtx.fillStyle = l.fill || '#0f172a';
+              targetCtx.fillText(line, textX, ly);
+            });
+          }
+
+          targetCtx.restore();
+
+          if (includeSelectionAndGuides && l.id === state.selectedId) {
+            targetCtx.save();
+            targetCtx.strokeStyle = l.locked ? '#f59e0b' : '#2563eb';
+            targetCtx.lineWidth = 2;
+            targetCtx.setLineDash([5, 3]);
+            targetCtx.strokeRect(b.x, b.y, b.w, b.h);
+            targetCtx.setLineDash([]);
+
+            // 4 corner resize handles
+            targetCtx.fillStyle = l.locked ? '#f59e0b' : '#2563eb';
+            const hs = 8;
+            [[b.x, b.y], [b.x + b.w, b.y], [b.x, b.y + b.h], [b.x + b.w, b.y + b.h]].forEach(([hx, hy]) => {
+              targetCtx.fillRect(hx - hs / 2, hy - hs / 2, hs, hs);
+            });
+
+            // Rotate handle above top-center
+            if (!l.locked && l.type !== 'ink') {
+              const rotX = b.x + b.w / 2;
+              const rotY = b.y - 24;
+              targetCtx.beginPath();
+              targetCtx.moveTo(rotX, b.y);
+              targetCtx.lineTo(rotX, rotY);
+              targetCtx.stroke();
+
+              targetCtx.beginPath();
+              targetCtx.arc(rotX, rotY, 6, 0, Math.PI * 2);
+              targetCtx.fillStyle = '#10b981';
+              targetCtx.fill();
+              targetCtx.stroke();
+            }
+            targetCtx.restore();
+          }
+        }
+
+        if (includeSelectionAndGuides) drawGuides();
+      }
+
+      function renderAll() {
+        renderSceneToContext(ctx, true);
+      }
+
+      function renderLayersList() {
+        const list = document.getElementById('layersList');
+        list.innerHTML = '';
+        for (let i = state.layers.length - 1; i >= 0; i--) {
+          const l = state.layers[i];
+          const row = document.createElement('div');
+          row.className = 'l-row' + (l.id === state.selectedId ? ' active' : '');
+
+          const title = document.createElement('span');
+          title.textContent = (l.locked ? '🔒 ' : '') + (l.name || l.type);
+          title.addEventListener('click', () => {
+            state.selectedId = l.id;
+            syncInspector();
+            renderLayersList();
+            renderAll();
+          });
+
+          const actions = document.createElement('div');
+          actions.className = 'l-actions';
+
+          const lockBtn = document.createElement('button');
+          lockBtn.type = 'button';
+          lockBtn.title = 'Lock / Unlock Layer';
+          lockBtn.className = l.locked ? 'locked-on' : '';
+          lockBtn.innerHTML = l.locked ? '<i class="fa-solid fa-lock"></i>' : '<i class="fa-solid fa-lock-open"></i>';
+          lockBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            l.locked = !l.locked;
+            pushHistory();
+            renderLayersList();
+            renderAll();
+          });
+
+          const visBtn = document.createElement('button');
+          visBtn.type = 'button';
+          visBtn.title = 'Show / Hide Layer';
+          visBtn.innerHTML = l.visible ? '<i class="fa-regular fa-eye"></i>' : '<i class="fa-regular fa-eye-slash"></i>';
+          visBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            l.visible = !l.visible;
+            pushHistory();
+            renderLayersList();
+            renderAll();
+          });
+
+          const upBtn = document.createElement('button');
+          upBtn.type = 'button';
+          upBtn.title = 'Move Up';
+          upBtn.innerHTML = '<i class="fa-solid fa-chevron-up"></i>';
+          upBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            if (i < state.layers.length - 1) {
+              const tmp = state.layers[i + 1];
+              state.layers[i + 1] = state.layers[i];
+              state.layers[i] = tmp;
+              pushHistory();
+              renderLayersList();
+              renderAll();
+            }
+          });
+
+          const delBtn = document.createElement('button');
+          delBtn.type = 'button';
+          delBtn.title = 'Delete Layer';
+          delBtn.innerHTML = '<i class="fa-solid fa-xmark"></i>';
+          delBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            state.layers = state.layers.filter(item => item.id !== l.id);
+            if (state.selectedId === l.id) state.selectedId = null;
+            pushHistory();
+            syncInspector();
+            renderLayersList();
+            renderAll();
+          });
+
+          actions.appendChild(lockBtn);
+          actions.appendChild(visBtn);
+          actions.appendChild(upBtn);
+          actions.appendChild(delBtn);
+          row.appendChild(title);
+          row.appendChild(actions);
+          list.appendChild(row);
+        }
+      }
+
+      function syncInspector() {
+        const l = getSelected();
+        if (!l) {
+          document.getElementById('posX').value = 0;
+          document.getElementById('posY').value = 0;
+          document.getElementById('scalePct').value = 100;
+          document.getElementById('angleDeg').value = 0;
+          return;
+        }
+        document.getElementById('posX').value = Math.round(l.x || 0);
+        document.getElementById('posY').value = Math.round(l.y || 0);
+        document.getElementById('scalePct').value = Math.round((l.scaleX || 1) * 100);
+        document.getElementById('angleDeg').value = Math.round(l.rotation || 0);
+        document.getElementById('blendMode').value = l.blendMode || 'source-over';
+        document.getElementById('opacityRange').value = Math.round((l.opacity ?? 1) * 100);
+        document.getElementById('opacityVal').textContent = Math.round((l.opacity ?? 1) * 100) + '%';
+        document.getElementById('blurRange').value = l.blur || 0;
+        document.getElementById('blurVal').textContent = (l.blur || 0) + 'px';
+        document.getElementById('brightRange').value = l.brightness ?? 100;
+        document.getElementById('brightVal').textContent = (l.brightness ?? 100) + '%';
+        document.getElementById('contrastRange').value = l.contrast ?? 100;
+        document.getElementById('contrastVal').textContent = (l.contrast ?? 100) + '%';
+        document.getElementById('satRange').value = l.saturate ?? 100;
+        document.getElementById('satVal').textContent = (l.saturate ?? 100) + '%';
+
+        if (l.type === 'text') {
+          document.getElementById('fontFamily').value = l.fontFamily || state.fontFamily;
+          document.getElementById('fontSize').value = l.fontSize || 44;
+          document.getElementById('boldBtn').classList.toggle('active', !!l.bold);
+          document.getElementById('italicBtn').classList.toggle('active', !!l.italic);
+          document.getElementById('underlineBtn').classList.toggle('active', !!l.underline);
+          document.querySelectorAll('.al-btn').forEach(b => b.classList.toggle('active', b.dataset.align === l.align));
+        }
+      }
+
+      // Pointer & Canvas Events
+      function getCanvasPoint(e) {
+        const rect = canvas.getBoundingClientRect();
+        return {
+          x: (e.clientX - rect.left) / state.zoom,
+          y: (e.clientY - rect.top) / state.zoom
+        };
+      }
+
+      canvas.addEventListener('pointerdown', (e) => {
+        if (textPop.style.display === 'block') commitTextEditor();
+        const pt = getCanvasPoint(e);
+
+        if (state.mode === 'draw' || state.mode === 'eraser') {
+          isDrawing = true;
+          currentStroke = {
+            id: uid(),
+            name: state.mode === 'eraser' ? 'Eraser Stroke' : 'Brush Stroke',
+            type: 'ink',
+            tool: state.mode,
+            color: state.fillColor,
+            size: state.brushSize,
+            opacity: state.opacity,
+            blendMode: 'source-over',
+            visible: true,
+            locked: false,
+            points: [pt]
+          };
+          state.layers.push(currentStroke);
+          renderAll();
+          return;
+        }
+
+        const sel = getSelected();
+        const hKey = hitTestHandle(sel, pt.x, pt.y);
+        if (hKey && sel) {
+          activeHandle = hKey;
+          transformLayer = sel;
+          startBox = Object.assign({}, getLayerBounds(sel), {
+            scaleX: sel.scaleX || 1,
+            scaleY: sel.scaleY || 1,
+            fontSize: sel.fontSize || 44,
+            rotation: sel.rotation || 0
+          });
+          startPointer = pt;
+          return;
+        }
+
+        const hit = hitTestLayer(pt.x, pt.y);
+        if (hit) {
+          state.selectedId = hit.id;
+          dragLayer = hit;
+          dragOffsetX = pt.x - hit.x;
+          dragOffsetY = pt.y - hit.y;
+          syncInspector();
+          renderLayersList();
+          renderAll();
+        } else {
+          state.selectedId = null;
+          dragLayer = null;
+          renderLayersList();
+          renderAll();
+        }
+      });
+
+      window.addEventListener('pointermove', (e) => {
+        const pt = getCanvasPoint(e);
+
+        if (isDrawing && currentStroke) {
+          currentStroke.points.push(pt);
+          renderAll();
+          return;
+        }
+
+        if (transformLayer && activeHandle && !transformLayer.locked) {
+          const b = startBox;
+          const cx = b.x + b.w / 2;
+          const cy = b.y + b.h / 2;
+
+          if (activeHandle === 'rot') {
+            const startAngle = Math.atan2(startPointer.y - cy, startPointer.x - cx);
+            const currAngle = Math.atan2(pt.y - cy, pt.x - cx);
+            const degDelta = ((currAngle - startAngle) * 180) / Math.PI;
+            transformLayer.rotation = Math.round(b.rotation + degDelta);
+          } else {
+            const dx = pt.x - startPointer.x;
+            const dy = pt.y - startPointer.y;
+            const delta = activeHandle.includes('e') || activeHandle.includes('s') ? (dx + dy) / 2 : (-dx - dy) / 2;
+            const factor = Math.max(0.2, Math.min(4, 1 + delta / Math.max(80, Math.min(b.w, b.h))));
+
+            if (transformLayer.type === 'text') {
+              transformLayer.fontSize = Math.max(10, Math.min(260, Math.round(b.fontSize * factor)));
+              transformLayer.w = Math.max(80, Math.round(b.w * factor));
+              transformLayer.h = Math.max(36, Math.round(b.h * factor));
+            } else {
+              const signX = Math.sign(b.scaleX || 1) || 1;
+              const signY = Math.sign(b.scaleY || 1) || 1;
+              transformLayer.scaleX = Number((Math.abs(b.scaleX || 1) * factor * signX).toFixed(2));
+              transformLayer.scaleY = Number((Math.abs(b.scaleY || 1) * factor * signY).toFixed(2));
+            }
+          }
+
+          syncInspector();
+          renderAll();
+          return;
+        }
+
+        if (dragLayer && !dragLayer.locked) {
+          let nx = pt.x - dragOffsetX;
+          let ny = pt.y - dragOffsetY;
+          const b = getLayerBounds(dragLayer);
+          if (state.snapToCenter) {
+            const centerX = state.width / 2 - b.w / 2;
+            const centerY = state.height / 2 - b.h / 2;
+            if (Math.abs(nx - centerX) < 10) nx = centerX;
+            if (Math.abs(ny - centerY) < 10) ny = centerY;
+          }
+          dragLayer.x = Math.round(nx);
+          dragLayer.y = Math.round(ny);
+          syncInspector();
+          renderAll();
+        }
+      });
+
+      window.addEventListener('pointerup', () => {
+        if (isDrawing && currentStroke) {
+          isDrawing = false;
+          currentStroke = null;
+          pushHistory();
+          renderLayersList();
+        }
+        if (transformLayer && activeHandle) {
+          activeHandle = null;
+          transformLayer = null;
+          startBox = null;
+          startPointer = null;
+          pushHistory();
+        }
+        if (dragLayer) {
+          dragLayer = null;
+          pushHistory();
+        }
+      });
+
+      canvas.addEventListener('dblclick', (e) => {
+        const pt = getCanvasPoint(e);
+        const hit = hitTestLayer(pt.x, pt.y);
+        if (hit && hit.type === 'text' && !hit.locked) openTextEditor(hit);
+      });
+
+      function openTextEditor(layer) {
+        editingTextLayer = layer;
+        const b = getLayerBounds(layer);
+        textPop.style.display = 'block';
+        textPop.style.left = (b.x * state.zoom) + 'px';
+        textPop.style.top = (b.y * state.zoom) + 'px';
+        textPop.style.width = Math.max(160, b.w * state.zoom) + 'px';
+        textPop.style.height = Math.max(48, b.h * state.zoom) + 'px';
+        textPop.style.fontFamily = layer.fontFamily;
+        textPop.style.fontSize = ((layer.fontSize || 44) * state.zoom) + 'px';
+        textPop.style.fontWeight = layer.bold ? 'bold' : 'normal';
+        textPop.style.fontStyle = layer.italic ? 'italic' : 'normal';
+        textPop.style.textAlign = layer.align || 'left';
+        textPop.dir = layer.textDir || 'ltr';
+        textPop.value = layer.text || '';
+        textPop.focus();
+      }
+
+      function commitTextEditor() {
+        if (!editingTextLayer) {
+          textPop.style.display = 'none';
+          return;
+        }
+        editingTextLayer.text = textPop.value;
+        editingTextLayer.name = 'Text: ' + (textPop.value || 'Text').slice(0, 14);
+        textPop.style.display = 'none';
+        editingTextLayer = null;
+        pushHistory();
+        renderLayersList();
+        renderAll();
+      }
+
+      // Mode & Tool Buttons
+      document.querySelectorAll('.mode-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          state.mode = btn.dataset.mode;
+          setStatus('Mode: ' + state.mode.toUpperCase());
+        });
+      });
+
+      document.getElementById('addTextBtn').addEventListener('click', () => {
+        const l = addTextLayer('Nigarva Logo');
+        openTextEditor(l);
+      });
+
+      document.getElementById('quickBoldBtn').addEventListener('click', () => {
+        state.bold = !state.bold;
+        const l = getSelected();
+        if (l && l.type === 'text') l.bold = state.bold;
+        pushHistory(); syncInspector(); renderAll();
+      });
+
+      document.getElementById('quickItalicBtn').addEventListener('click', () => {
+        state.italic = !state.italic;
+        const l = getSelected();
+        if (l && l.type === 'text') l.italic = state.italic;
+        pushHistory(); syncInspector(); renderAll();
+      });
+
+      document.querySelectorAll('.pop-align').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.align = btn.dataset.align;
+          const l = getSelected();
+          if (l && l.type === 'text') l.align = state.align;
+          closeAllMenus(); pushHistory(); syncInspector(); renderAll();
+        });
+      });
+
+      document.getElementById('dirRtlBtn').addEventListener('click', () => {
+        state.textDir = 'rtl';
+        const l = getSelected();
+        if (l && l.type === 'text') l.textDir = 'rtl';
+        closeAllMenus(); pushHistory(); renderAll(); setStatus('Text Direction: RTL');
+      });
+
+      document.getElementById('dirLtrBtn').addEventListener('click', () => {
+        state.textDir = 'ltr';
+        const l = getSelected();
+        if (l && l.type === 'text') l.textDir = 'ltr';
+        closeAllMenus(); pushHistory(); renderAll(); setStatus('Text Direction: LTR');
+      });
+
+      // Swatches & Colors
+      const fillColorInput = document.getElementById('fillColor');
+      document.querySelectorAll('.sw-btn[data-color]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.sw-btn[data-color]').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          state.fillColor = btn.dataset.color;
+          fillColorInput.value = state.fillColor;
+          const l = getSelected();
+          if (l && l.type === 'text') { l.fill = state.fillColor; pushHistory(); renderAll(); }
+        });
+      });
+
+      fillColorInput.addEventListener('input', (e) => {
+        state.fillColor = e.target.value;
+        const l = getSelected();
+        if (l && l.type === 'text') { l.fill = state.fillColor; renderAll(); }
+      });
+
+      document.getElementById('strokeColor').addEventListener('input', (e) => {
+        state.strokeColor = e.target.value;
+        const l = getSelected();
+        if (l) l.strokeColor = state.strokeColor;
+        renderAll();
+      });
+
+      document.getElementById('strokeWidth').addEventListener('input', (e) => {
+        state.strokeWidth = Number(e.target.value);
+        document.getElementById('strokeVal').textContent = state.strokeWidth + 'px';
+        const l = getSelected();
+        if (l) l.strokeWidth = state.strokeWidth;
+        renderAll();
+      });
+
+      document.getElementById('brushSize').addEventListener('input', (e) => {
+        state.brushSize = Number(e.target.value);
+        document.getElementById('brushVal').textContent = state.brushSize + 'px';
+      });
+
+      document.getElementById('opacityRange').addEventListener('input', (e) => {
+        const pct = Number(e.target.value);
+        state.opacity = pct / 100;
+        document.getElementById('opacityVal').textContent = pct + '%';
+        const l = getSelected();
+        if (l) { l.opacity = state.opacity; renderAll(); }
+      });
+
+      // Typography
+      document.getElementById('fontFamily').addEventListener('change', (e) => {
+        state.fontFamily = e.target.value;
+        const l = getSelected();
+        if (l && l.type === 'text') { l.fontFamily = state.fontFamily; pushHistory(); renderAll(); }
+      });
+
+      document.getElementById('fontSize').addEventListener('input', (e) => {
+        state.fontSize = Number(e.target.value) || 44;
+        const l = getSelected();
+        if (l && l.type === 'text') { l.fontSize = state.fontSize; renderAll(); }
+      });
+
+      document.getElementById('boldBtn').addEventListener('click', () => {
+        state.bold = !state.bold;
+        const l = getSelected();
+        if (l && l.type === 'text') l.bold = state.bold;
+        pushHistory(); syncInspector(); renderAll();
+      });
+
+      document.getElementById('italicBtn').addEventListener('click', () => {
+        state.italic = !state.italic;
+        const l = getSelected();
+        if (l && l.type === 'text') l.italic = state.italic;
+        pushHistory(); syncInspector(); renderAll();
+      });
+
+      document.getElementById('underlineBtn').addEventListener('click', () => {
+        state.underline = !state.underline;
+        const l = getSelected();
+        if (l && l.type === 'text') l.underline = state.underline;
+        pushHistory(); syncInspector(); renderAll();
+      });
+
+      document.querySelectorAll('.al-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.align = btn.dataset.align;
+          const l = getSelected();
+          if (l && l.type === 'text') l.align = state.align;
+          pushHistory(); syncInspector(); renderAll();
+        });
+      });
+
+      // Filters
+      function bindFilter(id, prop, valId, suffix) {
+        document.getElementById(id).addEventListener('input', (e) => {
+          const v = Number(e.target.value);
+          state[prop] = v;
+          document.getElementById(valId).textContent = v + suffix;
+          const l = getSelected();
+          if (l) { l[prop] = v; renderAll(); }
+        });
+      }
+      bindFilter('blurRange', 'blur', 'blurVal', 'px');
+      bindFilter('brightRange', 'brightness', 'brightVal', '%');
+      bindFilter('contrastRange', 'contrast', 'contrastVal', '%');
+      bindFilter('satRange', 'saturate', 'satVal', '%');
+
+      // Page & Position
+      document.getElementById('pagePreset').addEventListener('change', (e) => {
+        const [w, h] = e.target.value.split('x').map(Number);
+        if (w && h) {
+          state.width = w; state.height = h;
+          applyCanvasSize(); pushHistory(); renderAll();
+        }
+      });
+
+      document.getElementById('pageW').addEventListener('change', (e) => {
+        state.width = Math.max(200, Math.min(4000, Number(e.target.value) || 1000));
+        applyCanvasSize(); pushHistory(); renderAll();
+      });
+
+      document.getElementById('pageH').addEventListener('change', (e) => {
+        state.height = Math.max(200, Math.min(4000, Number(e.target.value) || 700));
+        applyCanvasSize(); pushHistory(); renderAll();
+      });
+
+      document.getElementById('posX').addEventListener('change', (e) => {
+        const l = getSelected();
+        if (l && !l.locked) { l.x = Number(e.target.value) || 0; pushHistory(); renderAll(); }
+      });
+
+      document.getElementById('posY').addEventListener('change', (e) => {
+        const l = getSelected();
+        if (l && !l.locked) { l.y = Number(e.target.value) || 0; pushHistory(); renderAll(); }
+      });
+
+      document.getElementById('scalePct').addEventListener('change', (e) => {
+        const l = getSelected();
+        const s = Math.max(0.1, (Number(e.target.value) || 100) / 100);
+        if (l && !l.locked) { l.scaleX = s; l.scaleY = s; pushHistory(); renderAll(); }
+      });
+
+      document.getElementById('angleDeg').addEventListener('change', (e) => {
+        const l = getSelected();
+        if (l && !l.locked) { l.rotation = Number(e.target.value) || 0; pushHistory(); renderAll(); }
+      });
+
+      document.getElementById('blendMode').addEventListener('change', (e) => {
+        const l = getSelected();
+        if (l) { l.blendMode = e.target.value; pushHistory(); renderAll(); }
+      });
+
+      document.getElementById('centerItemBtn').addEventListener('click', () => {
+        const l = getSelected();
+        if (l && !l.locked) {
+          const b = getLayerBounds(l);
+          l.x = Math.round(state.width / 2 - b.w / 2);
+          l.y = Math.round(state.height / 2 - b.h / 2);
+          pushHistory(); syncInspector(); renderAll();
+        }
+      });
+
+      function flipSelected(axis) {
+        const l = getSelected();
+        if (!l || l.locked) return;
+        if (axis === 'h') l.scaleX = (l.scaleX || 1) * -1;
+        else l.scaleY = (l.scaleY || 1) * -1;
+        pushHistory(); renderAll();
+      }
+
+      document.getElementById('flipHBtn').addEventListener('click', () => flipSelected('h'));
+      document.getElementById('flipVBtn').addEventListener('click', () => flipSelected('v'));
+      document.getElementById('mFlipH').addEventListener('click', () => { closeAllMenus(); flipSelected('h'); });
+      document.getElementById('mFlipV').addEventListener('click', () => { closeAllMenus(); flipSelected('v'); });
+
+      function duplicateSelected() {
+        const l = getSelected();
+        if (!l) return;
+        const copy = Object.assign({}, l, { id: uid(), locked: false, x: (l.x || 0) + 20, y: (l.y || 0) + 20 });
+        if (l.type === 'image' && l.src) {
+          const img = new Image();
+          img.onload = () => renderAll();
+          img.src = l.src;
+          copy._img = img;
+        }
+        state.layers.push(copy);
+        state.selectedId = copy.id;
+        pushHistory(); syncInspector(); renderLayersList(); renderAll();
+      }
+
+      function deleteSelected() {
+        const l = getSelected();
+        if (!l || l.locked) return;
+        state.layers = state.layers.filter(item => item.id !== l.id);
+        state.selectedId = null;
+        pushHistory(); syncInspector(); renderLayersList(); renderAll();
+      }
+
+      document.getElementById('dupBtn').addEventListener('click', duplicateSelected);
+      document.getElementById('delBtn').addEventListener('click', deleteSelected);
+      document.getElementById('mDup').addEventListener('click', () => { closeAllMenus(); duplicateSelected(); });
+      document.getElementById('mDel').addEventListener('click', () => { closeAllMenus(); deleteSelected(); });
+
+      document.getElementById('mBringFront').addEventListener('click', () => {
+        closeAllMenus();
+        const idx = state.layers.findIndex(item => item.id === state.selectedId);
+        if (idx >= 0 && idx < state.layers.length - 1) {
+          const [item] = state.layers.splice(idx, 1);
+          state.layers.push(item);
+          pushHistory(); renderLayersList(); renderAll();
+        }
+      });
+
+      document.getElementById('mSendBack').addEventListener('click', () => {
+        closeAllMenus();
+        const idx = state.layers.findIndex(item => item.id === state.selectedId);
+        if (idx > 0) {
+          const [item] = state.layers.splice(idx, 1);
+          state.layers.unshift(item);
+          pushHistory(); renderLayersList(); renderAll();
+        }
+      });
+
+      document.getElementById('rotLBtn').addEventListener('click', () => {
+        const l = getSelected();
+        if (l && !l.locked) { l.rotation = (l.rotation || 0) - 15; pushHistory(); syncInspector(); renderAll(); }
+      });
+
+      document.getElementById('rotRBtn').addEventListener('click', () => {
+        const l = getSelected();
+        if (l && !l.locked) { l.rotation = (l.rotation || 0) + 15; pushHistory(); syncInspector(); renderAll(); }
+      });
+
+      // Effects & Presets
+      document.getElementById('fxShadowBtn').addEventListener('click', () => {
+        const l = getSelected();
+        if (l) { l.shadow = !l.shadow; pushHistory(); renderAll(); }
+      });
+
+      document.getElementById('fxStrokeBtn').addEventListener('click', () => {
+        const l = getSelected();
+        if (l) { l.outline = !l.outline; pushHistory(); renderAll(); }
+      });
+
+      document.getElementById('presetVivid').addEventListener('click', () => {
+        closeAllMenus();
+        const l = getSelected();
+        if (l) { l.saturate = 155; l.brightness = 108; l.contrast = 112; pushHistory(); syncInspector(); renderAll(); }
+      });
+
+      document.getElementById('presetHighContrast').addEventListener('click', () => {
+        closeAllMenus();
+        const l = getSelected();
+        if (l) { l.contrast = 150; l.saturate = 115; pushHistory(); syncInspector(); renderAll(); }
+      });
+
+      document.getElementById('presetSoftBlur').addEventListener('click', () => {
+        closeAllMenus();
+        const l = getSelected();
+        if (l) { l.blur = 4; l.brightness = 104; pushHistory(); syncInspector(); renderAll(); }
+      });
+
+      document.getElementById('presetResetFx').addEventListener('click', () => {
+        closeAllMenus();
+        const l = getSelected();
+        if (l) {
+          l.blur = 0; l.brightness = 100; l.contrast = 100; l.saturate = 100; l.shadow = false; l.outline = false;
+          pushHistory(); syncInspector(); renderAll();
+        }
+      });
+
+      // Background & Guides
+      document.getElementById('bgTransBtn').addEventListener('click', () => {
+        state.bgColor = 'transparent';
+        applyCanvasBgStyle(); pushHistory(); renderAll();
+      });
+
+      document.querySelectorAll('.sw-btn[data-bg]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.bgColor = btn.dataset.bg;
+          document.getElementById('bgColorPicker').value = state.bgColor;
+          applyCanvasBgStyle(); pushHistory(); renderAll();
+        });
+      });
+
+      document.getElementById('bgColorPicker').addEventListener('input', (e) => {
+        state.bgColor = e.target.value;
+        applyCanvasBgStyle(); renderAll();
+      });
+
+      document.getElementById('toggleGridMenuBtn').addEventListener('click', () => {
+        state.showGrid = !state.showGrid;
+        closeAllMenus(); renderAll();
+      });
+
+      document.getElementById('toggleCenterGuidesBtn').addEventListener('click', () => {
+        state.showCenterGuides = !state.showCenterGuides;
+        closeAllMenus(); renderAll();
+      });
+
+      document.getElementById('toggleSafeZoneBtn').addEventListener('click', (e) => {
+        state.showSafeZone = !state.showSafeZone;
+        e.currentTarget.querySelector('span').textContent = 'Safe Zone Margin: ' + (state.showSafeZone ? 'ON' : 'OFF');
+        closeAllMenus(); renderAll();
+      });
+
+      document.getElementById('toggleSnapBtn').addEventListener('click', (e) => {
+        state.snapToCenter = !state.snapToCenter;
+        e.currentTarget.querySelector('span').textContent = 'Snap to Center: ' + (state.snapToCenter ? 'ON' : 'OFF');
+        closeAllMenus();
+      });
+
+      // Image Upload
+      document.getElementById('imgUpload').addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          const img = new Image();
+          img.onload = () => {
+            const maxW = Math.min(420, state.width * 0.5);
+            const scale = Math.min(1, maxW / img.width);
+            const w = Math.round(img.width * scale);
+            const h = Math.round(img.height * scale);
+            const layer = {
+              id: uid(),
+              name: file.name,
+              type: 'image',
+              src: ev.target.result,
+              _img: img,
+              x: Math.round(state.width / 2 - w / 2),
+              y: Math.round(state.height / 2 - h / 2),
+              w, h,
+              scaleX: 1, scaleY: 1, rotation: 0,
+              opacity: state.opacity,
+              blendMode: 'source-over',
+              shadow: false, outline: false,
+              strokeColor: state.strokeColor, strokeWidth: state.strokeWidth,
+              blur: 0, brightness: 100, contrast: 100, saturate: 100,
+              visible: true, locked: false
+            };
+            state.layers.push(layer);
+            state.selectedId = layer.id;
+            pushHistory(); syncInspector(); renderLayersList(); renderAll();
+          };
+          img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+        e.target.value = '';
+      });
+
+      // Undo / Redo / File / Clear
+      document.getElementById('undoBtn').addEventListener('click', () => {
+        if (history.length > 1) {
+          const current = history.pop();
+          redoStack.push(current);
+          restoreFromSnapshot(history[history.length - 1]);
+          setStatus('Undo');
+        }
+      });
+
+      document.getElementById('redoBtn').addEventListener('click', () => {
+        if (redoStack.length > 0) {
+          const next = redoStack.pop();
+          history.push(next);
+          restoreFromSnapshot(next);
+          setStatus('Redo');
+        }
+      });
+
+      document.getElementById('saveJsonBtn').addEventListener('click', () => {
+        closeAllMenus();
+        const data = JSON.stringify({
+          docName: document.getElementById('docName').value,
+          width: state.width,
+          height: state.height,
+          bgColor: state.bgColor,
+          layers: state.layers.map(l => {
+            const o = Object.assign({}, l);
+            delete o._img;
+            return o;
+          })
+        }, null, 2);
+        downloadBlob(new Blob([data], { type: 'application/json' }), (document.getElementById('docName').value || 'nigarva_project') + '.json');
+      });
+
+      document.getElementById('openJsonInput').addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          try {
+            const parsed = JSON.parse(ev.target.result);
+            if (parsed.docName) document.getElementById('docName').value = parsed.docName;
+            restoreFromSnapshot(ev.target.result);
+            pushHistory();
+            setStatus('Loaded project: ' + file.name);
+          } catch (err) {
+            setStatus('Invalid JSON file');
+          }
+        };
+        reader.readAsText(file);
+        closeAllMenus();
+        e.target.value = '';
+      });
+
+      document.getElementById('autoSaveToggleBtn').addEventListener('click', (e) => {
+        autoSaveEnabled = !autoSaveEnabled;
+        e.currentTarget.querySelector('span').textContent = 'Auto-Save: ' + (autoSaveEnabled ? 'ON' : 'OFF');
+        closeAllMenus();
+      });
+
+      document.getElementById('clearAllBtn').addEventListener('click', () => {
+        closeAllMenus();
+        state.layers = [];
+        state.selectedId = null;
+        pushHistory(); syncInspector(); renderLayersList(); renderAll();
+        setStatus('Artboard cleared');
+      });
+
+      document.getElementById('clearStrokesBtn').addEventListener('click', () => {
+        state.layers = state.layers.filter(l => l.type !== 'ink');
+        pushHistory(); renderLayersList(); renderAll();
+      });
+
+      // Zoom & Export Functions
+      document.getElementById('zOutBtn').addEventListener('click', () => { state.zoom -= 0.1; applyZoom(); });
+      document.getElementById('zInBtn').addEventListener('click', () => { state.zoom += 0.1; applyZoom(); });
+      document.getElementById('fitViewBtn').addEventListener('click', fitCanvasToView);
+
+      function downloadBlob(blob, filename) {
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      }
+
+      function exportRaster(mimeType, scale = 1, forceTransparent = false, suffix = '') {
+        const off = document.createElement('canvas');
+        off.width = state.width * scale;
+        off.height = state.height * scale;
+        const octx = off.getContext('2d');
+        octx.scale(scale, scale);
+
+        const prevBg = state.bgColor;
+        if (forceTransparent) state.bgColor = 'transparent';
+        else if (mimeType === 'image/jpeg' && state.bgColor === 'transparent') {
+          octx.fillStyle = '#ffffff';
+          octx.fillRect(0, 0, state.width, state.height);
+        }
+
+        renderSceneToContext(octx, false);
+        state.bgColor = prevBg;
+
+        const base = (document.getElementById('docName').value || 'nigarva_design').trim();
+        const ext = mimeType === 'image/jpeg' ? 'jpg' : 'png';
+        off.toBlob((blob) => {
+          if (blob) downloadBlob(blob, `${base}${suffix}.${ext}`);
+        }, mimeType, 0.95);
+      }
+
+      document.getElementById('exportPngBtn').addEventListener('click', () => exportRaster('image/png', 1, false, ''));
+      document.getElementById('expLogoTransBtn').addEventListener('click', () => { closeAllMenus(); exportRaster('image/png', 1, true, '_transparent'); });
+      document.getElementById('expJpgBtn').addEventListener('click', () => { closeAllMenus(); exportRaster('image/jpeg', 1, false, ''); });
+      document.getElementById('exp2xPngBtn').addEventListener('click', () => { closeAllMenus(); exportRaster('image/png', 2, false, '_2x'); });
+      document.getElementById('printPageBtn').addEventListener('click', () => { closeAllMenus(); window.print(); });
+
+      // ============================================================
+      // SMART LOGO BUILDER FORM (Step Cards + Palettes + Variants)
+      // ============================================================
+      const logoFormModal = document.getElementById('logoFormModal');
+      const mainLogoPreviewStage = document.getElementById('mainLogoPreviewStage');
+      const iconOnlyPreviewBox = document.getElementById('iconOnlyPreviewBox');
+      const smallFaviconPreviewBox = document.getElementById('smallFaviconPreviewBox');
+      const formGeneratedSvgCode = document.getElementById('formGeneratedSvgCode');
+      const contrastCheckBadge = document.getElementById('contrastCheckBadge');
+      const contrastRatioText = document.getElementById('contrastRatioText');
+      let currentPreviewMode = 'light';
+
+      function escapeXml(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function hexLuminance(hex) {
+        const clean = String(hex || '#000000').replace('#', '');
+        if (clean.length !== 6) return 0.5;
+        const toLin = (c) => {
+          const v = parseInt(c, 16) / 255;
+          return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4);
+        };
+        const r = toLin(clean.slice(0, 2));
+        const g = toLin(clean.slice(2, 4));
+        const b = toLin(clean.slice(4, 6));
+        return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+      }
+
+      function updateContrastCheck(textHex, c1Hex) {
+        const bgHex = currentPreviewMode === 'dark' ? '#0b0f19' : '#ffffff';
+        const l1 = hexLuminance(textHex);
+        const l2 = hexLuminance(bgHex);
+        const ratio = (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
+        const rounded = ratio.toFixed(1) + ':1';
+        contrastRatioText.textContent = rounded;
+        if (ratio >= 3.0) {
+          contrastCheckBadge.classList.remove('warn');
+          contrastCheckBadge.innerHTML = `<span><i class="fa-solid fa-circle-check"></i> Legibility: Strong on ${currentPreviewMode.toUpperCase()}</span><span>${rounded}</span>`;
+        } else {
+          contrastCheckBadge.classList.add('warn');
+          contrastCheckBadge.innerHTML = `<span><i class="fa-solid fa-triangle-exclamation"></i> Low Contrast — Adjust Text or Background</span><span>${rounded}</span>`;
+        }
+      }
+
+      function buildCoreSymbolAndFrame(brand, style, symbol, wrap, c1, c2, font, isIconOnly) {
+        const initial = escapeXml((brand.replace(/\s+/g, '')[0] || 'N').toUpperCase());
+        const strokeW = style === 'minimal' ? '2.2' : '3.5';
+        const fillMain = style === 'minimal' ? 'none' : 'url(#ngGrad)';
+
+        let frameMarkup = '';
+        if (wrap === 'rounded') {
+          frameMarkup = isIconOnly
+            ? `<rect x="18" y="18" width="164" height="164" rx="38" fill="url(#ngGrad)" opacity="0.14" stroke="${c1}" stroke-width="3"/>`
+            : `<rect x="44" y="16" width="112" height="92" rx="22" fill="url(#ngGrad)" opacity="0.14" stroke="${c1}" stroke-width="2.5"/>`;
+        } else if (wrap === 'circle') {
+          frameMarkup = isIconOnly
+            ? `<circle cx="100" cy="100" r="82" fill="url(#ngGrad)" opacity="0.14" stroke="${c1}" stroke-width="3"/>`
+            : `<circle cx="100" cy="62" r="46" fill="url(#ngGrad)" opacity="0.14" stroke="${c1}" stroke-width="2.5"/>`;
+        } else if (wrap === 'hexagon') {
+          frameMarkup = isIconOnly
+            ? `<polygon points="100,16 174,58 174,142 100,184 26,142 26,58" fill="url(#ngGrad)" opacity="0.15" stroke="${c1}" stroke-width="3"/>`
+            : `<polygon points="100,14 142,38 142,86 100,110 58,86 58,38" fill="url(#ngGrad)" opacity="0.15" stroke="${c1}" stroke-width="2.5"/>`;
+        }
+
+        let symbolMarkup = '';
+        if (symbol === 'diamond') {
+          symbolMarkup = `
+            <polygon points="100,26 132,62 100,98 68,62" fill="${fillMain}" stroke="${c1}" stroke-width="${strokeW}"/>
+            <text x="100" y="70" text-anchor="middle" font-size="24" font-weight="800" fill="${style === 'minimal' ? c2 : '#ffffff'}" font-family="${font}">${initial}</text>
+          `;
+        } else if (symbol === 'orbit') {
+          symbolMarkup = `
+            <circle cx="100" cy="62" r="24" fill="${fillMain}" stroke="${c1}" stroke-width="${strokeW}"/>
+            <ellipse cx="100" cy="62" rx="38" ry="12" transform="rotate(-24 100 62)" fill="none" stroke="${c2}" stroke-width="2.4"/>
+            <text x="100" y="69" text-anchor="middle" font-size="20" font-weight="800" fill="${style === 'minimal' ? c1 : '#ffffff'}" font-family="${font}">${initial}</text>
+          `;
+        } else if (symbol === 'crown') {
+          symbolMarkup = `
+            <polygon points="68,80 74,42 91,58 100,36 109,58 126,42 132,80" fill="${fillMain}" stroke="${c1}" stroke-width="${strokeW}" stroke-linejoin="round"/>
+            <rect x="70" y="83" width="60" height="7" rx="3" fill="${c2}"/>
+          `;
+        } else {
+          symbolMarkup = `
+            <rect x="72" y="34" width="56" height="56" rx="14" fill="${fillMain}" stroke="${c1}" stroke-width="${strokeW}"/>
+            <text x="100" y="72" text-anchor="middle" font-size="28" font-weight="900" fill="${style === 'minimal' ? c1 : '#ffffff'}" font-family="${font}">${initial}</text>
+          `;
+        }
+
+        if (isIconOnly) {
+          return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="28 18 144 92" width="200" height="200">
+  <defs>
+    <linearGradient id="ngIconGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="${c1}"/>
+      <stop offset="100%" stop-color="${c2}"/>
+    </linearGradient>
+  </defs>
+  ${symbolMarkup.replace(/url\(#ngGrad\)/g, 'url(#ngIconGrad)')}
+</svg>`.trim();
+        }
+        return { frameMarkup, symbolMarkup };
+      }
+
+      function generateLogoSvgFromForm() {
+        const brand = escapeXml(document.getElementById('lfBrandName').value.trim() || 'NIGARVA');
+        const tagline = escapeXml(document.getElementById('lfTagline').value.trim() || '');
+        const style = document.getElementById('lfStyle').value;
+        const symbol = document.getElementById('lfSymbol').value;
+        const wrap = document.getElementById('lfShapeWrap').value;
+        const c1 = document.getElementById('lfColorPrimary').value;
+        const c2 = document.getElementById('lfColorSecondary').value;
+        const cText = document.getElementById('lfColorText').value;
+        const font = escapeXml(document.getElementById('lfFont').value);
+
+        const parts = buildCoreSymbolAndFrame(brand, style, symbol, wrap, c1, c2, font, false);
+        const iconOnlySvg = buildCoreSymbolAndFrame(brand, style, symbol, wrap, c1, c2, font, true);
+
+        const brandFontSize = brand.length > 12 ? 18 : brand.length > 8 ? 21 : 25;
+        const taglineMarkup = tagline
+          ? `<text x="100" y="168" text-anchor="middle" font-size="10.5" font-weight="700" letter-spacing="2" fill="${c2}" font-family="${font}">${tagline}</text>`
+          : '';
+
+        const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 190" width="400" height="380">
+  <defs>
+    <linearGradient id="ngGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="${c1}"/>
+      <stop offset="100%" stop-color="${c2}"/>
+    </linearGradient>
+  </defs>
+  ${parts.frameMarkup}
+  ${parts.symbolMarkup}
+  <text x="100" y="144" text-anchor="middle" font-size="${brandFontSize}" font-weight="800" fill="${cText}" font-family="${font}">${brand}</text>
+  ${taglineMarkup}
+</svg>`.trim();
+
+        mainLogoPreviewStage.innerHTML = svg;
+        iconOnlyPreviewBox.innerHTML = iconOnlySvg;
+        smallFaviconPreviewBox.innerHTML = iconOnlySvg;
+        formGeneratedSvgCode.value = svg;
+        updateContrastCheck(cText, c1);
+        return { svg, iconOnlySvg };
+      }
+
+      // Step Tabs in Form
+      document.querySelectorAll('.step-tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.step-tab-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          const step = btn.dataset.step;
+          document.querySelectorAll('[data-step-card]').forEach(card => {
+            if (step === 'all' || card.dataset.stepCard === step) {
+              card.style.display = 'flex';
+            } else {
+              card.style.display = 'none';
+            }
+          });
+        });
+      });
+
+      // Preview Mode Switcher (Light / Dark / Transparent)
+      document.querySelectorAll('.pm-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.pm-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          currentPreviewMode = btn.dataset.pm;
+          mainLogoPreviewStage.classList.remove('dark-bg', 'trans-bg');
+          if (currentPreviewMode === 'dark') mainLogoPreviewStage.classList.add('dark-bg');
+          else if (currentPreviewMode === 'trans') mainLogoPreviewStage.classList.add('trans-bg');
+          generateLogoSvgFromForm();
+        });
+      });
+
+      // Brand Color Palettes
+      document.querySelectorAll('.palette-chip').forEach(chip => {
+        chip.addEventListener('click', () => {
+          document.getElementById('lfColorPrimary').value = chip.dataset.p1;
+          document.getElementById('lfColorSecondary').value = chip.dataset.p2;
+          document.getElementById('lfColorText').value = chip.dataset.pt;
+          generateLogoSvgFromForm();
+        });
+      });
+
+      // Quick Requirement Chips
+      document.querySelectorAll('.quick-chip').forEach(chip => {
+        chip.addEventListener('click', () => {
+          chip.classList.toggle('active');
+          const notesEl = document.getElementById('lfNotes');
+          const phrase = chip.dataset.chip;
+          const lines = notesEl.value.split('\n').map(s => s.trim()).filter(Boolean);
+          if (chip.classList.contains('active')) {
+            if (!lines.includes(phrase)) lines.push(phrase);
+          } else {
+            const idx = lines.indexOf(phrase);
+            if (idx >= 0) lines.splice(idx, 1);
+          }
+          notesEl.value = lines.join('\n');
+        });
+      });
+
+      // Two-Way Sync: Apply manual SVG edits back to Form Preview
+      document.getElementById('syncSvgEditsBtn').addEventListener('click', () => {
+        const edited = formGeneratedSvgCode.value.trim();
+        if (!edited) return;
+        mainLogoPreviewStage.innerHTML = edited;
+        setStatus('Applied manual SVG edits to form preview');
+      });
+
+      document.getElementById('openLogoFormBtn').addEventListener('click', () => {
+        logoFormModal.classList.add('open');
+        generateLogoSvgFromForm();
+      });
+
+      document.getElementById('mobFormBtn').addEventListener('click', () => {
+        logoFormModal.classList.add('open');
+        generateLogoSvgFromForm();
+      });
+
+      document.getElementById('closeLogoFormBtn').addEventListener('click', () => {
+        logoFormModal.classList.remove('open');
+      });
+
+      ['lfBrandName', 'lfTagline', 'lfIndustry', 'lfStyle', 'lfSymbol', 'lfColorPrimary', 'lfColorSecondary', 'lfColorText', 'lfFont', 'lfShapeWrap', 'lfNotes']
+        .forEach(id => {
+          const el = document.getElementById(id);
+          el.addEventListener('input', generateLogoSvgFromForm);
+          el.addEventListener('change', generateLogoSvgFromForm);
+        });
+
+      document.getElementById('fillDemoFormBtn').addEventListener('click', () => {
+        document.getElementById('lfBrandName').value = 'VECTRA LABS';
+        document.getElementById('lfTagline').value = 'INTELLIGENT SYSTEMS';
+        document.getElementById('lfStyle').value = 'gradient';
+        document.getElementById('lfSymbol').value = 'orbit';
+        document.getElementById('lfColorPrimary').value = '#4f46e5';
+        document.getElementById('lfColorSecondary').value = '#06b6d4';
+        document.getElementById('lfColorText').value = '#0f172a';
+        document.getElementById('lfFont').value = "'Montserrat', sans-serif";
+        document.getElementById('lfShapeWrap').value = 'rounded';
+        generateLogoSvgFromForm();
+      });
+
+      document.getElementById('applyFormLogoToCanvasBtn').addEventListener('click', () => {
+        const { svg } = generateLogoSvgFromForm();
+        const bName = document.getElementById('lfBrandName').value.trim() || 'Form Logo';
+        logoFormModal.classList.remove('open');
+        addSvgMarkupLayer('Logo: ' + bName, svg, 260, 246);
+        setStatus('Logo added to canvas');
+      });
+
+      document.getElementById('applyIconMarkToCanvasBtn').addEventListener('click', () => {
+        const { iconOnlySvg } = generateLogoSvgFromForm();
+        const bName = document.getElementById('lfBrandName').value.trim() || 'Brand';
+        logoFormModal.classList.remove('open');
+        addSvgMarkupLayer('Icon Mark: ' + bName, iconOnlySvg, 180, 180);
+        setStatus('Icon mark added to canvas');
+      });
+
+      document.getElementById('sendFormToCodeStudioBtn').addEventListener('click', () => {
+        const activeSvg = formGeneratedSvgCode.value.trim() || generateLogoSvgFromForm().svg;
+        logoFormModal.classList.remove('open');
+        svgCodeInput.value = activeSvg;
+        renderCodeStudioPreview();
+        codeModalBackdrop.classList.add('open');
+      });
+
+      // ============================================================
+      // CODE STUDIO (Write / Edit Raw SVG Code)
+      // ============================================================
+      const CODE_TEMPLATES = {
+        nlogo: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="400" height="400">
+  <defs>
+    <linearGradient id="nGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2563eb"/>
+      <stop offset="100%" stop-color="#10b981"/>
+    </linearGradient>
+  </defs>
+  <rect x="20" y="20" width="160" height="160" rx="36" fill="#0f172a"/>
+  <path d="M58 142 V58 L142 142 V58" fill="none" stroke="url(#nGrad)" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="142" cy="58" r="10" fill="#34d399"/>
+</svg>`,
+        badge: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220" width="440" height="440">
+  <polygon points="110,16 190,62 190,158 110,204 30,158 30,62" fill="#1e1b4b" stroke="#818cf8" stroke-width="6"/>
+  <circle cx="110" cy="110" r="46" fill="none" stroke="#38bdf8" stroke-width="5" stroke-dasharray="14 8"/>
+  <text x="110" y="118" text-anchor="middle" fill="#ffffff" font-size="26" font-weight="800" font-family="sans-serif">LAB</text>
+</svg>`,
+        wave: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 180" width="480" height="360">
+  <defs>
+    <linearGradient id="wGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#f97316"/>
+      <stop offset="50%" stop-color="#ec4899"/>
+      <stop offset="100%" stop-color="#8b5cf6"/>
+    </linearGradient>
+  </defs>
+  <path d="M15,105 C55,30 110,160 165,75 C190,38 215,50 225,70" fill="none" stroke="url(#wGrad)" stroke-width="16" stroke-linecap="round"/>
+  <circle cx="120" cy="90" r="10" fill="#ffffff"/>
+</svg>`
+      };
+
+      const codeModalBackdrop = document.getElementById('codeModalBackdrop');
+      const svgCodeInput = document.getElementById('svgCodeInput');
+      const codeLivePreview = document.getElementById('codeLivePreview');
+      const codeStatusMsg = document.getElementById('codeStatusMsg');
+
+      function renderCodeStudioPreview() {
+        const raw = svgCodeInput.value.trim();
+        if (!raw) {
+          codeLivePreview.innerHTML = '';
+          codeStatusMsg.textContent = 'Enter <svg>...</svg> markup to preview';
+          return null;
+        }
+        const parser = new DOMParser();
+        const doc = parser.parseFromString(raw, 'image/svg+xml');
+        const svgEl = doc.querySelector('svg');
+        const parserErr = doc.querySelector('parsererror');
+        if (!svgEl || parserErr) {
+          codeStatusMsg.textContent = 'Check SVG syntax (valid <svg> tag required)';
+          return null;
+        }
+        if (!svgEl.getAttribute('xmlns')) svgEl.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
+        const serialized = new XMLSerializer().serializeToString(svgEl);
+        codeLivePreview.innerHTML = serialized;
+        formGeneratedSvgCode.value = serialized;
+        codeStatusMsg.textContent = 'Valid SVG — Synced & Ready';
+        return serialized;
+      }
+
+      svgCodeInput.value = CODE_TEMPLATES.nlogo;
+      renderCodeStudioPreview();
+
+      document.getElementById('openCodeStudioBtn').addEventListener('click', () => {
+        codeModalBackdrop.classList.add('open');
+        renderCodeStudioPreview();
+      });
+
+      document.getElementById('mobCodeBtn').addEventListener('click', () => {
+        codeModalBackdrop.classList.add('open');
+        renderCodeStudioPreview();
+      });
+
+      document.getElementById('closeCodeStudioBtn').addEventListener('click', () => {
+        codeModalBackdrop.classList.remove('open');
+      });
+
+      svgCodeInput.addEventListener('input', renderCodeStudioPreview);
+
+      document.querySelectorAll('.code-tpl-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const tpl = CODE_TEMPLATES[btn.dataset.tpl];
+          if (tpl) {
+            svgCodeInput.value = tpl;
+            renderCodeStudioPreview();
+          }
+        });
+      });
+
+      document.getElementById('insertCodeToCanvasBtn').addEventListener('click', () => {
+        const validSvg = renderCodeStudioPreview();
+        if (!validSvg) return;
+        codeModalBackdrop.classList.remove('open');
+        addSvgMarkupLayer('Code SVG Logo', validSvg, 240, 240);
+        setStatus('SVG code added as a new layer');
+      });
+
+      document.getElementById('downloadRawSvgBtn').addEventListener('click', () => {
+        const validSvg = renderCodeStudioPreview();
+        if (!validSvg) return;
+        const base = (document.getElementById('docName').value || 'nigarva_logo').trim();
+        downloadBlob(new Blob([validSvg], { type: 'image/svg+xml;charset=utf-8' }), base + '.svg');
+      });
+
+      // ============================================================
+      // PUBLISH & EXPORT HUB
+      // ============================================================
+      const publishModal = document.getElementById('publishModal');
+      const publishEmbedSnippet = document.getElementById('publishEmbedSnippet');
+      const publishSummaryInfo = document.getElementById('publishSummaryInfo');
+
+      function getCurrentSvgForPublish() {
+        const sel = getSelected();
+        if (sel && sel.svgCode) return sel.svgCode;
+        const imgLayerWithSvg = [...state.layers].reverse().find(l => l.svgCode);
+        if (imgLayerWithSvg) return imgLayerWithSvg.svgCode;
+        return formGeneratedSvgCode.value || CODE_TEMPLATES.nlogo;
+      }
+
+      function openPublishHub() {
+        const docTitle = (document.getElementById('docName').value || 'Nigarva_Design').trim();
+        const svgSource = getCurrentSvgForPublish();
+        publishEmbedSnippet.value = `<!-- ${docTitle} — Embedded SVG -->\n<div class="nigarva-logo-wrap">\n  ${svgSource}\n</div>`;
+        publishSummaryInfo.textContent = `Project: ${docTitle} | Size: ${state.width}x${state.height}px | Layers: ${state.layers.length}`;
+        publishModal.classList.add('open');
+      }
+
+      function buildStandaloneHtmlExport() {
+        const docTitle = escapeXml(document.getElementById('docName').value || 'Nigarva Published Logo');
+        const svgSource = getCurrentSvgForPublish();
+        return `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>${docTitle}</title>
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #0f172a;
+      color: #f8fafc;
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+    .card {
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 16px;
+      padding: 32px;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.45);
+    }
+    .logo-box svg {
+      max-width: 280px;
+      max-height: 280px;
+      width: 100%;
+      height: auto;
+    }
+    h1 { font-size: 20px; margin-top: 16px; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="logo-box">${svgSource}</div>
+    <h1>${docTitle}</h1>
+  </div>
+</body>
+</html>`;
+      }
+
+      document.getElementById('openPublishModalBtn').addEventListener('click', openPublishHub);
+      document.getElementById('mobPubBtn').addEventListener('click', openPublishHub);
+      document.getElementById('closePublishModalBtn').addEventListener('click', () => publishModal.classList.remove('open'));
+      document.getElementById('donePublishBtn').addEventListener('click', () => publishModal.classList.remove('open'));
+
+      document.getElementById('pubDownloadTransPng').addEventListener('click', () => exportRaster('image/png', 1, true, '_transparent'));
+      document.getElementById('pubDownload2xPng').addEventListener('click', () => exportRaster('image/png', 2, false, '_2x'));
+      document.getElementById('pubDownloadJpg').addEventListener('click', () => exportRaster('image/jpeg', 1, false, ''));
+      document.getElementById('pubDownloadSvg').addEventListener('click', () => {
+        const base = (document.getElementById('docName').value || 'nigarva_logo').trim();
+        downloadBlob(new Blob([getCurrentSvgForPublish()], { type: 'image/svg+xml;charset=utf-8' }), base + '.svg');
+      });
+      document.getElementById('pubDownloadJson').addEventListener('click', () => document.getElementById('saveJsonBtn').click());
+      document.getElementById('pubDownloadStandaloneHtml').addEventListener('click', () => {
+        const base = (document.getElementById('docName').value || 'nigarva_published').trim();
+        downloadBlob(new Blob([buildStandaloneHtmlExport()], { type: 'text/html;charset=utf-8' }), base + '_published.html');
+      });
+
+      document.getElementById('copyEmbedBtn').addEventListener('click', () => {
+        publishEmbedSnippet.select();
+        document.execCommand('copy');
+        setStatus('Embed code copied');
+      });
+
+      // Mobile Dock Toggles
+      const leftDock = document.getElementById('leftDock');
+      const rightDock = document.getElementById('rightDock');
+      document.getElementById('mobToggleTools').addEventListener('click', () => {
+        leftDock.classList.toggle('mob-hide');
+      });
+      document.getElementById('mobTogglePage').addEventListener('click', () => {
+        rightDock.classList.toggle('mob-hide');
+      });
+
+      // Keyboard Shortcuts
+      window.addEventListener('keydown', (e) => {
+        if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)) return;
+        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') {
+          e.preventDefault();
+          document.getElementById('undoBtn').click();
+        } else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'y') {
+          e.preventDefault();
+          document.getElementById('redoBtn').click();
+        } else if (e.key === 'Delete' || e.key === 'Backspace') {
+          deleteSelected();
+        }
+      });
+
+      window.addEventListener('resize', () => {
+        if (window.innerWidth <= 1024 && window.innerWidth > 768) fitCanvasToView();
+      });
+
+      // Initial Boot
+      applyCanvasSize();
+      const savedRaw = localStorage.getItem(AUTO_SAVE_KEY);
+      if (savedRaw) {
+        try {
+          const parsed = JSON.parse(savedRaw);
+          if (parsed.docName) document.getElementById('docName').value = parsed.docName;
+          restoreFromSnapshot(savedRaw);
+        } catch (err) {}
+      }
+      pushHistory();
+      renderLayersList();
+      renderAll();
+    })();
+  </script>
+</body>
+</html>
