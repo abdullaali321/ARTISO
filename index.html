@@ -1028,7 +1028,7 @@
       background: #23232c;
       overflow: auto;
       display: flex;
-      align-items: flex-start;
+      align-items: center;
       justify-content: center;
       padding: 24px;
       position: relative;
@@ -1044,7 +1044,8 @@
       background-position: 0 0, 0 10px, 10px -10px, -10px 0px;
       background-color: #ffffff;
       box-shadow: 0 18px 42px rgba(0, 0, 0, 0.58);
-      transform-origin: top left;
+      transform-origin: center center;
+      margin: auto;
       flex-shrink: 0;
     }
 
@@ -2994,6 +2995,7 @@
 
     function applyZoom(z) {
       state.zoom = Math.max(0.2, Math.min(2.5, z));
+      pageFrame.style.transformOrigin = 'center center';
       pageFrame.style.transform = `scale(${state.zoom})`;
       document.getElementById('zoomTxt').textContent = Math.round(state.zoom * 100) + '%';
     }
